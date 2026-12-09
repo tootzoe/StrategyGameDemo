@@ -7,6 +7,7 @@
 #include "Pawns/StrategySpectatorPawn.h"
 #include "Interfaces/StrategyTeamInterface.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyGameMode)
 
 AStrategyGameMode::AStrategyGameMode(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

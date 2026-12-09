@@ -3,7 +3,6 @@
 
 #include "AI/StrategyAIController.h"
 
-//#include "StrategyGame.h"
 
 #include "AI/StrategyAIAction.h"
 #include "AI/StrategyAISensingComponent.h"
@@ -12,6 +11,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 
 #include "VisualLogger/VisualLogger.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAIController)
 
 
 DEFINE_LOG_CATEGORY(LogStrategyAI);

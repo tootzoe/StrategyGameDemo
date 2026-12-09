@@ -4,12 +4,14 @@
 
 
 #include "AI/StrategyAISensingComponent.h"
-//#include "StrategyGame.h"
+
 
 #include "Engine/World.h"
 #include "Engine/PawnIterator.h"
 
+#include "StrategyGame/Public/StrategyGameMode.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAISensingComponent)
 
 UStrategyAISensingComponent::UStrategyAISensingComponent(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer)

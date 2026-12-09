@@ -4,9 +4,11 @@
 
 #include "SStrategyActionGrid.h"
 
-//#include "StrategyGame.h"
+
 
 #include "SStrategyButtonWidget.h"
+
+//#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyActionGrid)
 
 
 void SStrategyActionGrid::Construct(const FArguments& InArgs)

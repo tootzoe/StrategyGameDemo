@@ -2,13 +2,13 @@
 
 
 #include "SStrategyButtonWidget.h"
-//#include "StrategyGame.h"
+
 
 #include "StrategyHelpers.h"
 
 #include "Engine/Texture2DDynamic.h"
 
-
+//#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyButtonWidget)
 
 void SStrategyButtonWidget::Construct(const FArguments& InArgs)
 {

@@ -3,7 +3,7 @@
 
 
 #include "AI/StrategyAIAction_AttackTarget.h"
-//#include "StrategyGame.h"
+
 
 #include "Navigation/PathFollowingComponent.h"
 #include "Engine/HitResult.h"
@@ -11,6 +11,10 @@
 
 #include "AI/StrategyAIController.h"
 #include "VisualLogger/VisualLogger.h"
+#include "StrategyGame/Public/StrategyGameMode.h"
+#include "StrategyGame/Public/StrategyGameState.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAIAction_AttackTarget)
 
 UStrategyAIAction_AttackTarget::UStrategyAIAction_AttackTarget(const FObjectInitializer& ObjectInitializer)
 : Super(ObjectInitializer)

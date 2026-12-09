@@ -3,7 +3,7 @@
 
 
 #include "AI/StrategyAIDirector.h"
-//#include "StrategyGame.h"
+
 
 #include "Engine/HitResult.h"
 #include "Components/CapsuleComponent.h"
@@ -12,6 +12,8 @@
 #include "Buildings/StrategyBuilding_Brewery.h"
 #include "StrategyGameBlueprintLibrary.h"
 #include "Pawns/StrategyAttachment.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAIDirector)
 
 UStrategyAIDirector::UStrategyAIDirector(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

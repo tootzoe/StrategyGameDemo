@@ -1,7 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
 #include "StrategyMenuWidgetStyle.h"
-//#include "StrategyGame.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyMenuWidgetStyle)
 
 
 FStrategyMenuStyle::FStrategyMenuStyle()

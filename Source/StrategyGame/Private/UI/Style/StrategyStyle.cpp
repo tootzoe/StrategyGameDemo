@@ -3,8 +3,10 @@
 
 #include "UI/Style/StrategyStyle.h"
 
-//#include "StrategyGame.h"
+
 #include "Slate/SlateGameResources.h"
+
+//#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyStyle)
 
 TSharedPtr< FSlateStyleSet > FStrategyStyle::StrategyStyleInstance = NULL;
 

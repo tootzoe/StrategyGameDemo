@@ -2,7 +2,7 @@
 
 
 #include "UI/StrategyHUD.h"
-//#include "StrategyGame.h"
+
 
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
@@ -14,6 +14,8 @@
 #include "AI/StrategyAIController.h"
 #include "Buildings/StrategyBuilding.h"
 #include "Buildings/StrategyBuilding_Brewery.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyHUD)
 
 AStrategyHUD::AStrategyHUD(const FObjectInitializer& ObjectInitializer) :
 	Super(ObjectInitializer)
@@ -116,7 +118,6 @@ void AStrategyHUD::ShowBlackScreen()
 
 void AStrategyHUD::DrawActorsHealth()
 {
-   // for (FConstPawnIterator Iterator = GetWorld()->GetPawnIterator(); Iterator; ++Iterator)
      for (TActorIterator<APawn> Iterator  ( GetWorld()  )  ; Iterator; ++Iterator)
     {
         AStrategyChar* TestChar = Cast<AStrategyChar>(*Iterator);

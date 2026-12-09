@@ -3,7 +3,7 @@
 
 
 #include "AI/StrategyAIAction_MoveToBrewery.h"
-//#include "StrategyGame.h"
+
 #include "Navigation/PathFollowingComponent.h"
 #include "AI/StrategyAIController.h"
 #include "Buildings/StrategyBuilding_Brewery.h"
@@ -11,6 +11,9 @@
 #include "NavigationPathGenerator.h"
 
 #include "VisualLogger/VisualLogger.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAIAction_MoveToBrewery)
+
 
 UStrategyAIAction_MoveToBrewery::UStrategyAIAction_MoveToBrewery(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

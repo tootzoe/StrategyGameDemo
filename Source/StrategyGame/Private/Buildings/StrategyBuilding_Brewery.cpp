@@ -2,15 +2,15 @@
 
 
 #include "Buildings/StrategyBuilding_Brewery.h"
-//#include "StrategyGame.h"
 
 #include "Kismet/GameplayStatics.h"
-
 
 #include "UI/Widgets/SStrategyButtonWidget.h"
 #include "UI/Widgets/SStrategySlateHUDWidget.h"
 #include "AI/StrategyAIDirector.h"
 #include "Buildings/StrategyBuilding.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyBuilding_Brewery)
 
 AStrategyBuilding_Brewery::AStrategyBuilding_Brewery(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

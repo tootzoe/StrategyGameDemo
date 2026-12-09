@@ -2,11 +2,11 @@
 
 #include "StrategyProjectile.h"
 
-#include "GameFramework/ProjectileMovementComponent.h"
 #include "Engine/HitResult.h"
+#include "GameFramework/ProjectileMovementComponent.h"
+#include "Components/ActorComponent.h"
 
-//#include "StrategyGame.h"
-#include "StrategyProjectile.h"
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyProjectile)
 
 AStrategyProjectile::AStrategyProjectile(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer)
@@ -32,9 +32,8 @@ AStrategyProjectile::AStrategyProjectile(const FObjectInitializer& ObjectInitial
 
 	RootComponent = CollisionComp;
 
-	MovementComp = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
-    // MovementComp->UpdatedComponent = CollisionComp;
-    MovementComp->SetUpdatedComponent(CollisionComp);     ;
+    MovementComp = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
+    MovementComp->SetUpdatedComponent(CollisionComp);
 	MovementComp->ProjectileGravityScale = 0.0f;
 
 	DamageType = UDamageType::StaticClass();
@@ -120,7 +119,7 @@ uint8 AStrategyProjectile::GetTeamNum() const
 }
 
 
-#include "Components/ActorComponent.h"
+
 void AStrategyProjectile::PostLoad()
 {
 	Super::PostLoad();

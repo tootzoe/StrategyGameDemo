@@ -2,11 +2,13 @@
 
 #include "StrategyGameLoadingScreen.h"
 
-//#include "Engine.h"
 #include "SlateBasics.h"
 #include "SlateExtras.h"
 #include "MoviePlayer.h"
 #include "Widgets/Images/SThrobber.h"
+
+//#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyGameLoadingScreen)
+
 
 // This module must be loaded "PreLoadingScreen" in the .uproject file, otherwise it will not hook in time!
 

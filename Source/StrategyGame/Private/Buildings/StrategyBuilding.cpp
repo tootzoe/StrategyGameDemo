@@ -2,7 +2,6 @@
 
 
 #include "Buildings/StrategyBuilding.h"
-//#include "StrategyGame.h"
 
 #include "GameFramework/PlayerController.h"
 #include "UI/Widgets/SStrategySlateHUDWidget.h"
@@ -10,6 +9,12 @@
 #include "Interfaces/StrategySelectionInterface.h"
 #include  "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "StrategyGame/Public/StrategyGameMode.h"
+#include "StrategyGame/Public/StrategyGameState.h"
+#include "UI/StrategyHUD.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyBuilding)
 
 
 AStrategyBuilding::AStrategyBuilding(const FObjectInitializer& ObjectInitializer) 

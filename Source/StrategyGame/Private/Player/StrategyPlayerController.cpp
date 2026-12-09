@@ -13,6 +13,7 @@
 #include "Interfaces/StrategyInputInterface.h"
 #include "UI/StrategyHUD.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyPlayerController)
 
 AStrategyPlayerController::AStrategyPlayerController(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer)

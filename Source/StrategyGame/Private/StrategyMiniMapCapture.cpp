@@ -6,8 +6,7 @@
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/TextureRenderTarget2D.h"
 
-//#include "StrategyGame.h"
-#include "StrategyMiniMapCapture.h"
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyMiniMapCapture)
 
 
 AStrategyMiniMapCapture::AStrategyMiniMapCapture (const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
@@ -52,7 +51,7 @@ void AStrategyMiniMapCapture::BeginPlay()
 void AStrategyMiniMapCapture::UpdateWorldBounds()
 {
 	AStrategyGameState* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
-	if( MyGameState != nullptr )	
+    if( MyGameState != nullptr )
 	{
 		TArray<FVector> Points;
 		FVector const CamLocation = RootComponent->GetComponentLocation();

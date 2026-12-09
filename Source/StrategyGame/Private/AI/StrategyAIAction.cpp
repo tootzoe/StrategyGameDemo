@@ -4,9 +4,11 @@
 
 
 #include "AI/StrategyAIAction.h"
-//#include "StrategyGame.h"
+
 
 #include "AI/StrategyAIController.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAIAction)
 
 
 UStrategyAIAction::UStrategyAIAction(const FObjectInitializer& ObjectInitializer)

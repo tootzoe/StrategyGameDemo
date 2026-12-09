@@ -2,11 +2,13 @@
 
 
 #include "Menu/StrategyMenuGameMode.h"
-//#include "StrategyGame.h"
+
 
 #include "Menu/StrategyMenuPlayerController.h"
 #include "Menu/StrategyMenuHUD.h"
 #include "Pawns/StrategySpectatorPawn.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyMenuGameMode)
 
 AStrategyMenuGameMode::AStrategyMenuGameMode(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

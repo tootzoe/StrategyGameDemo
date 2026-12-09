@@ -2,12 +2,11 @@
 #include "Player/StrategyInput.h"
 #include "Templates/UnrealTemplate.h"
 
-// #include "StrategyGame.h"
 
 #include "GameFramework/PlayerInput.h"
 
 
-
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyInput)
 
 
 UStrategyInput::UStrategyInput(const FObjectInitializer& ObjectInitializer) 

@@ -2,7 +2,7 @@
 
 
 #include "Menu/StrategyMenuHUD.h"
-//#include "StrategyGame.h"
+
 
 #include "SlateBasics.h"
 #include "SlateExtras.h"
@@ -11,6 +11,8 @@
 #include "StrategyHelpers.h"
 #include "StrategyGameLoadingScreen.h"
 #include "UI/Style/StrategyHUDSoundsWidgetStyle.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyMenuHUD)
 
 
 #define LOCTEXT_NAMESPACE "StrategyGame.HUD.Menu"

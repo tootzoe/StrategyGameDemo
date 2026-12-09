@@ -3,7 +3,9 @@
 
 
 #include "Player/StrategyCheatManager.h"
-//#include "StrategyGame.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyCheatManager)
 
 
 

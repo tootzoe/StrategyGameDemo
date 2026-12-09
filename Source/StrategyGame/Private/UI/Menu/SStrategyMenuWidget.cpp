@@ -2,7 +2,7 @@
 
 
 #include "SStrategyMenuWidget.h"
-//#include "StrategyGame.h"
+
 
 #include "Engine/Console.h"
 #include "Menu/StrategyMenuHUD.h"
@@ -12,6 +12,8 @@
 #include "UI/Style/StrategyMenuWidgetStyle.h"
 #include "Runtime/Engine/Classes/Engine/Console.h"
 #include "Widgets/Layout/SDPIScaler.h"
+
+//#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyMenuWidget)
 
 #define LOCTEXT_NAMESPACE "SStrategyMenuWidget"
 

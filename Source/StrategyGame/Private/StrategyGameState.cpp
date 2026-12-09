@@ -3,10 +3,10 @@
 
 #include "StrategyGameState.h"
 
-//#include "StrategyGame.h"
-
 #include "Buildings/StrategyBuilding_Brewery.h"
 #include "StrategyTypes.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyGameState)
 
 AStrategyGameState::AStrategyGameState(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

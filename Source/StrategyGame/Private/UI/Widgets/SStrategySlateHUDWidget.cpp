@@ -2,7 +2,7 @@
 
 #include "SStrategySlateHUDWidget.h"
 
-//#include "StrategyGame.h"
+
 
 #include "SStrategyActionGrid.h"
 #include "SStrategyButtonWidget.h"
@@ -12,6 +12,8 @@
 #include "Player/StrategyCheatManager.h"
 
 #include "Engine/Console.h"
+
+//#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategySlateHUDWidget)
 
 
 void SStrategySlateHUDWidget::Construct(const FArguments& InArgs)
