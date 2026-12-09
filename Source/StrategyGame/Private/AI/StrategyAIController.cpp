@@ -1,11 +1,15 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "AI/StrategyAIController.h"
+
+//#include "StrategyGame.h"
+
 #include "AI/StrategyAIAction.h"
 #include "AI/StrategyAISensingComponent.h"
 #include "AI/StrategyAIAction_AttackTarget.h"
 #include "AI/StrategyAIAction_MoveToBrewery.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 #include "VisualLogger/VisualLogger.h"
 
@@ -31,49 +35,49 @@ struct FPlayerData* AStrategyAIController::GetTeamData() const
 	return GetWorld()->GetGameState<AStrategyGameState>()->GetPlayerData(GetTeamNum());
 }
 
-// void AStrategyAIController::Possess(APawn* inPawn)
-// {
-// 	Super::Possess(inPawn);
+  void AStrategyAIController::OnPossess(APawn* inPawn)
+  {
+    Super::OnPossess(inPawn);
 	
-// 	/** Create instances of our possible actions */
-// 	AllActions.Reset();
-// 	for(int32 Idx=0; Idx < AllowedActions.Num(); Idx++ )
-// 	{
-// 		UStrategyAIAction* Action = NewObject<UStrategyAIAction>(this, AllowedActions[Idx]);
-// 		check(Action);
-// 		Action->SetController(this);
-// 		AllActions.Add(Action);
-// 	}
+    /** Create instances of our possible actions */
+    AllActions.Reset();
+    for(int32 Idx=0; Idx < AllowedActions.Num(); Idx++ )
+    {
+        UStrategyAIAction* Action = NewObject<UStrategyAIAction>(this, AllowedActions[Idx]);
+        check(Action);
+        Action->SetController(this);
+        AllActions.Add(Action);
+    }
 
-// 	AStrategyChar* const MyChar = Cast<AStrategyChar>(GetPawn());
-// 	if (MyChar != NULL && MyChar->GetCharacterMovement() != NULL)
-// 	{
-// 		MyChar->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-// 	}
+    AStrategyChar* const MyChar = Cast<AStrategyChar>(GetPawn());
+    if (MyChar != NULL && MyChar->GetCharacterMovement() != NULL)
+    {
+        MyChar->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    }
 
-// 	SetActorTickEnabled(true);
-// 	EnableLogic(true);
-// }
+    SetActorTickEnabled(true);
+    EnableLogic(true);
+  }
 
-// void AStrategyAIController::UnPossess()
-// {
-// 	if (CurrentTarget != NULL)
-// 	{
-// 		const APawn* TargetPawn = Cast<APawn>(CurrentTarget);
-// 		if (TargetPawn != NULL)
-// 		{
-// 			AStrategyAIController* const AITarget = Cast<AStrategyAIController>(TargetPawn->Controller);
-// 			if (AITarget != NULL)
-// 			{
-// 				AITarget->UnClaimAsTarget(this);
-// 			}
-// 		}
-// 	}
+void AStrategyAIController::OnUnPossess()
+{
+    if (CurrentTarget != NULL)
+    {
+        const APawn* TargetPawn = Cast<APawn>(CurrentTarget);
+        if (TargetPawn != NULL)
+        {
+            AStrategyAIController* const AITarget = Cast<AStrategyAIController>(TargetPawn->Controller);
+            if (AITarget != NULL)
+            {
+                AITarget->UnClaimAsTarget(this);
+            }
+        }
+    }
 
-// 	SetActorTickEnabled(false);
-// 	EnableLogic(false);
-// 	Super::UnPossess();
-// }
+    SetActorTickEnabled(false);
+    EnableLogic(false);
+    Super::UnPossess();
+  }
 
 uint8 AStrategyAIController::GetTeamNum() const
 {
@@ -83,11 +87,12 @@ uint8 AStrategyAIController::GetTeamNum() const
 
 void AStrategyAIController::OnMoveCompleted(FAIRequestID RequestID, EPathFollowingResult::Type Result)
 {
-     //tootzoe
-    // if (CurrentAction != NULL && Result != EPathFollowingResult::Skipped)
-    // {
-    // 	OnMoveCompletedDelegate.ExecuteIfBound();
-    // }
+   // tootzoe
+   // if (CurrentAction != NULL && Result != EPathFollowingResult::Skipped)
+        if (CurrentAction != NULL && Result != EPathFollowingResult::Aborted)
+    {
+        OnMoveCompletedDelegate.ExecuteIfBound();
+    }
 }
 
 /** Pawn has hit something */

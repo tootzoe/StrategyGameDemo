@@ -1,7 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "SStrategyMenuItem.h"
+//#include "StrategyGame.h"
+
 
 void SStrategyMenuItem::Construct(const FArguments& InArgs)
 {

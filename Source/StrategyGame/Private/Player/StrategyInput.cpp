@@ -1,13 +1,13 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
-
+#include "Player/StrategyInput.h"
 #include "Templates/UnrealTemplate.h"
 
-#include "StrategyGame.h"
+// #include "StrategyGame.h"
 
 #include "GameFramework/PlayerInput.h"
 
 
-#include "Player/StrategyInput.h"
+
 
 
 UStrategyInput::UStrategyInput(const FObjectInitializer& ObjectInitializer) 

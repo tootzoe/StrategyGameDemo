@@ -3,6 +3,7 @@
 #pragma once
 
 #include "StrategyTypes.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "StrategyAttachment.generated.h"
 
 

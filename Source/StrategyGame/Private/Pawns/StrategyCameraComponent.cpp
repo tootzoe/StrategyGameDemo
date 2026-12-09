@@ -1,7 +1,10 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "Pawns/StrategyCameraComponent.h"
+
+#include "StrategyGame.h"
+
 #include "StrategyHelpers.h"
 #include "Pawns/StrategySpectatorPawnMovement.h"
 #include "Player/StrategyInput.h"
@@ -53,7 +56,7 @@ void UStrategyCameraComponent::UpdateCameraMovement( const APlayerController* In
 			return;
 		}
 
-		FViewport* Viewport = LocalPlayer->ViewportClient->Viewport;
+        FViewport* Viewport =  reinterpret_cast<FViewport* >(   LocalPlayer->ViewportClient->Viewport);
 		const float ScrollSpeed = 60.0f;
 		const FIntPoint ViewportSize = Viewport->GetSizeXY();
 		const uint32 ViewLeft = FMath::TruncToInt(LocalPlayer->Origin.X * ViewportSize.X);

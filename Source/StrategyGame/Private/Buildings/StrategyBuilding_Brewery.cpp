@@ -1,10 +1,12 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+#include "Buildings/StrategyBuilding_Brewery.h"
+//#include "StrategyGame.h"
 
 #include "Kismet/GameplayStatics.h"
 
-#include "Buildings/StrategyBuilding_Brewery.h"
+
 #include "UI/Widgets/SStrategyButtonWidget.h"
 #include "UI/Widgets/SStrategySlateHUDWidget.h"
 #include "AI/StrategyAIDirector.h"
@@ -117,8 +119,8 @@ bool AStrategyBuilding_Brewery::ReplaceBuilding(TSubclassOf<AStrategyBuilding> N
 		NewBuilding->BuildFinishedDelegate.BindUObject(this, &AStrategyBuilding_Brewery::OnConstructedBuilding);
 		if (UpgradeStinger)
 		{
-            //tootzoe
-            //UGameplayStatics::PlaySoundAtLocation(this, UpgradeStinger, GetActorLocation());
+
+             UGameplayStatics::PlaySoundAtLocation(this, UpgradeStinger, GetActorLocation());
 		}
 	}
 

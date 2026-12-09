@@ -7,12 +7,12 @@
 #include "SlateBasics.h"
 #include "SlateExtras.h"
 #include "SoundDefinitions.h"
-#include "StrategyGameState.h"
-#include "Pawns/StrategyChar.h"
-#include "StrategyGameMode.h"
+
+
+
 #include "Player/StrategyPlayerController.h"
-#include "UI/StrategyHUD.h"
-#include "UI/Style/StrategyStyle.h"
+
+
 #include "StrategyGameClasses.h"
 
 

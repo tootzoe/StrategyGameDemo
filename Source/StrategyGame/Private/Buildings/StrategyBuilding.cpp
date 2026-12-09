@@ -1,7 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "Buildings/StrategyBuilding.h"
+//#include "StrategyGame.h"
+
 #include "GameFramework/PlayerController.h"
 #include "UI/Widgets/SStrategySlateHUDWidget.h"
 #include "UI/Widgets/SStrategyButtonWidget.h"
@@ -44,13 +46,11 @@ AStrategyBuilding::AStrategyBuilding(const FObjectInitializer& ObjectInitializer
 
     SetCanBeDamaged(false);
 
-    //tootzoe
-    //static ConstructorHelpers::FObjectFinder<USoundCue> StartCueObj(TEXT("/Game/Sounds/Interactive_Objects/Building_ConstructionStart_Cue"));
-    //ConstructionStartStinger = StartCueObj.Object;
+    static ConstructorHelpers::FObjectFinder<USoundCue> StartCueObj(TEXT("/Game/Sounds/Interactive_Objects/Building_ConstructionStart_Cue"));
+    ConstructionStartStinger = StartCueObj.Object;
 
-    //tootzoe
-    //static ConstructorHelpers::FObjectFinder<USoundCue> EndCueObj(TEXT("/Game/Sounds/Interactive_Objects/Building_ConstructionFinished_Cue"));
-    //ConstructionEndStinger = EndCueObj.Object;
+    static ConstructorHelpers::FObjectFinder<USoundCue> EndCueObj(TEXT("/Game/Sounds/Interactive_Objects/Building_ConstructionFinished_Cue"));
+    ConstructionEndStinger = EndCueObj.Object;
 }
 
 void AStrategyBuilding::PostLoad()
@@ -334,7 +334,7 @@ bool AStrategyBuilding::StartBuild()
 		SetActorTickEnabled(true);
 		if (ConstructionStartStinger)
 		{
-            // UGameplayStatics::PlaySoundAtLocation(this, ConstructionStartStinger, GetActorLocation()); //tootzoe
+            UGameplayStatics::PlaySoundAtLocation(this, ConstructionStartStinger, GetActorLocation());
 		}
 		return true;
 	}
@@ -373,7 +373,7 @@ void AStrategyBuilding::FinishBuild()
 
 		if (ConstructionEndStinger)
 		{
-            //UGameplayStatics::PlaySoundAtLocation(this, ConstructionEndStinger, GetActorLocation()); //tootzoe
+           UGameplayStatics::PlaySoundAtLocation(this, ConstructionEndStinger, GetActorLocation());
 		}
 		OnBuildFinished();
 		BuildFinishedDelegate.ExecuteIfBound(this);

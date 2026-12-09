@@ -1,13 +1,15 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "Menu/StrategyMenuHUD.h"
+//#include "StrategyGame.h"
+
 #include "SlateBasics.h"
 #include "SlateExtras.h"
 #include "SStrategyMenuWidget.h"
 #include "StrategyMenuItem.h"
 #include "StrategyHelpers.h"
-//#include "StrategyGameLoadingScreen.h"
+#include "StrategyGameLoadingScreen.h"
 #include "UI/Style/StrategyHUDSoundsWidgetStyle.h"
 
 
@@ -55,8 +57,8 @@ void AStrategyMenuHUD::ExecuteQuitAction()
 {
 	MenuWidget->HideMenu();
 	const FStrategyHUDSoundsStyle& HUDSounds = FStrategyStyle::Get().GetWidgetStyle<FStrategyHUDSoundsStyle>("DefaultStrategyHUDSoundsStyle");
-    //tootzoe
-    //MenuHelper::PlaySoundAndCall(PlayerOwner->GetWorld(),HUDSounds.ExitGameSound,this, &AStrategyMenuHUD::Quit);
+
+    MenuHelper::PlaySoundAndCall(PlayerOwner->GetWorld(),HUDSounds.ExitGameSound,this   , &AStrategyMenuHUD::Quit  );
 	MenuWidget->LockControls(true);
 }
 
@@ -88,8 +90,8 @@ void AStrategyMenuHUD::ExecuteSelectMapAction(int32 index)
 	MenuWidget->HideMenu();
 	MenuWidget->LockControls(true);
 	const FStrategyHUDSoundsStyle& HUDSounds = FStrategyStyle::Get().GetWidgetStyle<FStrategyHUDSoundsStyle>("DefaultStrategyHUDSoundsStyle");
-    //tootzoe
-    //MenuHelper::PlaySoundAndCall(PlayerOwner->GetWorld(),HUDSounds.StartGameSound,this,&AStrategyMenuHUD::LaunchGame);
+
+     MenuHelper::PlaySoundAndCall(PlayerOwner->GetWorld(),HUDSounds.StartGameSound,this,&AStrategyMenuHUD::LaunchGame);
 }
 
 void AStrategyMenuHUD::LaunchGame()
@@ -108,7 +110,7 @@ void AStrategyMenuHUD::RebuildWidgets(bool bHotReload)
 	{
 		UGameViewportClient* GVC = GEngine->GameViewport;
 		SAssignNew(MenuWidget, SStrategyMenuWidget)
-			.Cursor(EMouseCursor::Default)
+            .Cursor(EMouseCursor::Default)
 			.MenuHUD(TWeakObjectPtr<AStrategyMenuHUD>(this));
 
 		GVC->AddViewportWidgetContent(
@@ -119,12 +121,11 @@ void AStrategyMenuHUD::RebuildWidgets(bool bHotReload)
 
 void AStrategyMenuHUD::ShowLoadingScreen()
 {
-    //tootzoe
-    // IStrategyGameLoadingScreenModule* LoadingScreenModule = FModuleManager::LoadModulePtr<IStrategyGameLoadingScreenModule>("StrategyGameLoadingScreen");
-    // if( LoadingScreenModule != nullptr )
-    // {
-    // 	LoadingScreenModule->StartInGameLoadingScreen();
-    // }
+    IStrategyGameLoadingScreenModule* LoadingScreenModule = FModuleManager::LoadModulePtr<IStrategyGameLoadingScreenModule>("StrategyGameLoadingScreen");
+    if( LoadingScreenModule != nullptr )
+    {
+        LoadingScreenModule->StartInGameLoadingScreen();
+    }
 }
 
 #undef LOCTEXT_NAMESPACE

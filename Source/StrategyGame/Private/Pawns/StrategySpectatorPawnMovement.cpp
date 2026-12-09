@@ -1,8 +1,10 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
 
-#include "StrategyGame.h"
+
 #include "Pawns/StrategySpectatorPawnMovement.h"
+//#include "StrategyGame.h"
+
 #include "Pawns/StrategyCameraComponent.h"
 #include "Pawns/StrategySpectatorPawn.h"
 

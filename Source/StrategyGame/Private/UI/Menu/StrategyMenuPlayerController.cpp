@@ -1,7 +1,7 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
-
-#include "StrategyGame.h"
 #include "Menu/StrategyMenuPlayerController.h"
+//#include "StrategyGame.h"
+
 #include "Camera/PlayerCameraManager.h"
 
 AStrategyMenuPlayerController::AStrategyMenuPlayerController(const FObjectInitializer& ObjectInitializer)

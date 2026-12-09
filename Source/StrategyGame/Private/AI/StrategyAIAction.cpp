@@ -3,9 +3,9 @@
 
 
 
-
-#include "StrategyGame.h"
 #include "AI/StrategyAIAction.h"
+//#include "StrategyGame.h"
+
 #include "AI/StrategyAIController.h"
 
 

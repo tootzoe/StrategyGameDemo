@@ -1,7 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
 #include "SStrategyMiniMapWidget.h"
+
+//#include "StrategyGame.h"
+
 
 
 void SStrategyMiniMapWidget::Construct(const FArguments& InArgs)
@@ -100,26 +102,29 @@ int32 SStrategyMiniMapWidget::OnPaint( const FPaintArgs& Args, const FGeometry& 
 		AStrategyHUD* const HUD = PC ? Cast<AStrategyHUD>(PC->MyHUD) : NULL;
 		if (MyGameState && MyGameState->MiniMapCamera.IsValid() && HUD)
 		{
-			TArray<FVector2D> LinePoints;
+            TArray<FVector2f> LinePoints;
+            TArray<FLinearColor> LineColors;
 			const float HalfMiniMapWidth = (MyGameState->MiniMapCamera->MiniMapWidth -  HUD->MiniMapMargin) / 2.0f;
 			const float HalfMiniMapHeight = (MyGameState->MiniMapCamera->MiniMapHeight - HUD->MiniMapMargin) / 2.0f;
-			const FVector2D MiniMapCenter(HalfMiniMapWidth,HalfMiniMapHeight);
+            const FVector2f MiniMapCenter(HalfMiniMapWidth,HalfMiniMapHeight);
 
 			for (int32 i=0; i < 5; i++)
 			{
-				LinePoints.Add( MiniMapCenter + HUD->MiniMapPoints[i % 4] * MiniMapCenter );
+                FVector2D v2d = HUD->MiniMapPoints[i % 4];
+                FVector2f v2f = FVector2f(v2d.X, v2d.Y);
+                LinePoints .Add(  ( MiniMapCenter  +  v2f * MiniMapCenter  ));
+                LineColors.Add(FColor::Yellow);
 			}
 
-            //tootzoe
-            // FSlateDrawElement::MakeLines(
-            // 	OutDrawElements,
-            // 	LayerId,
-            // 	AllottedGeometry.ToPaintGeometry(),
-            // 	LinePoints,
-            // 	MyClippingRect,
-            // 	bParentEnabled ? ESlateDrawEffect::None : ESlateDrawEffect::DisabledEffect,
-            // 	FColor::White,
-            // 	false);
+            FSlateDrawElement::MakeLines(
+                OutDrawElements,
+                LayerId,
+                AllottedGeometry.ToPaintGeometry(),
+                LinePoints,
+                LineColors,
+                bParentEnabled ? ESlateDrawEffect::None : ESlateDrawEffect::DisabledEffect,
+                FColor::White,
+                false);
 		}
 	}
 	return LayerId;

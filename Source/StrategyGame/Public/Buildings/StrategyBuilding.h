@@ -6,6 +6,9 @@
 #include "Interfaces/StrategyInputInterface.h"
 #include "Interfaces/StrategyTeamInterface.h"
 #include "Interfaces/StrategySelectionInterface.h"
+
+#include "Sound/SoundCue.h"
+
 #include "StrategyBuilding.generated.h"
 
 

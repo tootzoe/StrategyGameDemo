@@ -6,7 +6,7 @@
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/TextureRenderTarget2D.h"
 
-#include "StrategyGame.h"
+//#include "StrategyGame.h"
 #include "StrategyMiniMapCapture.h"
 
 
@@ -84,18 +84,14 @@ void AStrategyMiniMapCapture::PostEditChangeProperty(FPropertyChangedEvent& Prop
 {
 	Super::PostEditChangeProperty(PropertyChangedEvent);
 
-    //tootzoe
-    // UProperty* PropertyThatChanged = PropertyChangedEvent.Property;
-    // FName PropertyName = PropertyThatChanged != nullptr ? PropertyThatChanged->GetFName() : NAME_None;
+    FProperty* PropertyThatChanged = PropertyChangedEvent.Property;
+    FName PropertyName = PropertyThatChanged != nullptr ? PropertyThatChanged->GetFName() : NAME_None;
 
-    // if (PropertyName==FName(TEXT("RelativeRotation")))
-    // {
-    // 	FRotator ChangedRotation = RootComponent->GetComponentRotation();
-    // 	RootComponent->SetWorldRotation(FRotator(-90,0,ChangedRotation.Roll));
-    // }
-
-
-
+    if (PropertyName==FName(TEXT("RelativeRotation")))
+    {
+        FRotator ChangedRotation = RootComponent->GetComponentRotation();
+        RootComponent->SetWorldRotation(FRotator(-90,0,ChangedRotation.Roll));
+    }
 }
 
 void AStrategyMiniMapCapture::EditorApplyRotation(const FRotator& DeltaRotation, bool bAltDown, bool bShiftDown, bool bCtrlDown)

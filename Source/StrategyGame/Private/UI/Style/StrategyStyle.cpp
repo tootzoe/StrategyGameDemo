@@ -1,6 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+#include "UI/Style/StrategyStyle.h"
+
+//#include "StrategyGame.h"
 #include "Slate/SlateGameResources.h"
 
 TSharedPtr< FSlateStyleSet > FStrategyStyle::StrategyStyleInstance = NULL;

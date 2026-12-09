@@ -1,7 +1,11 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+
 #include "SStrategyActionGrid.h"
+
+//#include "StrategyGame.h"
+
 #include "SStrategyButtonWidget.h"
 
 

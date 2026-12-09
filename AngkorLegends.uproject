@@ -1,0 +1,34 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "{B86AC331-4C03-37BD-97EC-7D8F30F3CACA}",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "StrategyGame",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "StrategyGameLoadingScreen",
+			"Type": "Runtime",
+			"LoadingPhase": "PreLoadingScreen"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "CascadeToNiagaraConverter",
+			"Enabled": true
+		},
+		{
+			"Name": "Cascade",
+			"Enabled": true
+		}
+	],
+	"TargetPlatforms": [
+		"Android",
+		"MacNoEditor",
+		"WindowsNoEditor",
+		"Windows"
+	]
+}

@@ -1,7 +1,11 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "StrategyResourceNode.h"
+//#include "StrategyGame.h"
+
+
+
 
 
 AStrategyResourceNode::AStrategyResourceNode(const FObjectInitializer& ObjectInitializer) 
@@ -14,21 +18,21 @@ AStrategyResourceNode::AStrategyResourceNode(const FObjectInitializer& ObjectIni
 
 void AStrategyResourceNode::OnInputTap_Implementation()
 {
-    // tootzoe
-    // if ( !bHidden && (NumResources > 0) )
-    // {
-    // 	AStrategyGameState* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
-    // 	FPlayerData* const TeamData = MyGameState ? MyGameState->GetPlayerData(EStrategyTeam::Player) : NULL;
 
-    // 	if (TeamData)
-    // 	{
-    // 		TeamData->ResourcesAvailable += NumResources;
-    // 		TeamData->ResourcesGathered += NumResources;
-    // 	}
+    if ( ! IsHidden()     && (NumResources > 0) )
+    {
+        AStrategyGameState* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
+        FPlayerData* const TeamData = MyGameState ? MyGameState->GetPlayerData(EStrategyTeam::Player) : NULL;
 
-    // 	NumResources = 0;
-    // 	OnDepleted();
-    // }
+        if (TeamData)
+        {
+            TeamData->ResourcesAvailable += NumResources;
+            TeamData->ResourcesGathered += NumResources;
+        }
+
+        NumResources = 0;
+        OnDepleted();
+    }
 }
 
 void AStrategyResourceNode::ResetResource(bool UnhideInGame)

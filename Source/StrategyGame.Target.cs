@@ -8,9 +8,18 @@ public class StrategyGameTarget : TargetRules
     public StrategyGameTarget(TargetInfo Target) : base(Target)
 	{
         Type = TargetType.Game;
-        DefaultBuildSettings = BuildSettingsVersion.V5;
-        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_6;
+        DefaultBuildSettings = BuildSettingsVersion.Latest;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
         ExtraModuleNames.Add("StrategyGame");
+
+        if (Target.Platform == UnrealTargetPlatform.Android)
+                {
+
+                 //   AdditionalCompilerArguments += " -w";
+                }
+
+
+
 	}
 
 	//

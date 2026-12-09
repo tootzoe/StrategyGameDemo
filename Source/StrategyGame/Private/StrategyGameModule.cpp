@@ -2,11 +2,7 @@
 
 #include "StrategyGame.h"
 
-#include "StrategyHUDSoundsWidgetStyle.h"
-#include "StrategyHUDWidgetStyle.h"
-#include "StrategyMenuWidgetStyle.h"
-
-
+#include "UI/Style/StrategyStyle.h"
 
 class FStrategyGameModule : public FDefaultGameModuleImpl
 {

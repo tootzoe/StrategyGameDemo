@@ -1,11 +1,14 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+
+#include "AI/StrategyAIDirector.h"
+//#include "StrategyGame.h"
 
 #include "Engine/HitResult.h"
 #include "Components/CapsuleComponent.h"
 
-#include "AI/StrategyAIDirector.h"
+
 #include "Buildings/StrategyBuilding_Brewery.h"
 #include "StrategyGameBlueprintLibrary.h"
 #include "Pawns/StrategyAttachment.h"
@@ -210,14 +213,14 @@ void UStrategyAIDirector::SpawnMinions()
 				NextSpawnTime = GetWorld()->GetTimeSeconds() + FMath::FRandRange(2.0f, 3.0f);
 			}
 			else
-			{
-				UE_LOG(LogGame, Warning, TEXT("Failed to spawn minion.") );
+            {
+                UE_LOG(LogTemp, Warning, TEXT("Failed to spawn minion.") );
 			}
 		}
 		else
 		{
 			// If we dont have a class type we cannot spawn a minion. 
-			UE_LOG(LogGame, Warning, TEXT("No minion class specified in %s. Cannot spawn minion"), *Owner->GetName() );			
+            UE_LOG(LogTemp, Warning, TEXT("No minion class specified in %s. Cannot spawn minion"), *Owner->GetName() );
 		}
 		// If we failed to spawn a minion try again soon
 		if( bSpawnedNewMinion == false )

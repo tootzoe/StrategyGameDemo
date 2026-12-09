@@ -1,27 +1,28 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "StrategyHelpers.h"
+//#include "StrategyGame.h"
+
 
 bool FStrategyHelpers::DeprojectScreenToWorld(const FVector2D& ScreenPosition, ULocalPlayer* Player, FVector& RayOrigin, FVector& RayDirection)
 {
+    if (Player != NULL && Player->ViewportClient != NULL && Player->ViewportClient->Viewport != NULL && Player->PlayerController != NULL)
+    {
+        //get the projection data
+        FSceneViewProjectionData ProjectionData;
 
-    //tootzoe
-    // if (Player != NULL && Player->ViewportClient != NULL && Player->ViewportClient->Viewport != NULL && Player->PlayerController != NULL)
-    // {
-    // 	//get the projection data
-    // 	FSceneViewProjectionData ProjectionData;
-    // 	if (Player->GetProjectionData(Player->ViewportClient->Viewport, eSSP_FULL, /*out*/ ProjectionData))
-    // 	{
-    // 		const FMatrix ViewMatrix = FTranslationMatrix(-ProjectionData.ViewOrigin) * ProjectionData.ViewRotationMatrix;
-    // 		const FMatrix InvViewMatrix = ViewMatrix.InverseFast();
-    // 		const FMatrix InvProjectionMatrix = ProjectionData.ProjectionMatrix.InverseFast();
+        if (Player->GetProjectionData(  reinterpret_cast<FViewport*>(  Player->ViewportClient->Viewport )  , /*out*/ ProjectionData))
+        {
+            const FMatrix ViewMatrix = FTranslationMatrix(-ProjectionData.ViewOrigin) * ProjectionData.ViewRotationMatrix;
+            const FMatrix InvViewMatrix = ViewMatrix.InverseFast();
+            const FMatrix InvProjectionMatrix = ProjectionData.ProjectionMatrix.InverseFast();
 
-    // 		FSceneView::DeprojectScreenToWorld(ScreenPosition, ProjectionData.GetConstrainedViewRect(), InvViewMatrix, InvProjectionMatrix, /*out*/ RayOrigin, /*out*/ RayDirection);
+            FSceneView::DeprojectScreenToWorld(ScreenPosition, ProjectionData.GetConstrainedViewRect(), InvViewMatrix, InvProjectionMatrix, /*out*/ RayOrigin, /*out*/ RayDirection);
 
-    // 		return true;
-    // 	}
-    // }
+            return true;
+        }
+    }
 
 	return false;
 }

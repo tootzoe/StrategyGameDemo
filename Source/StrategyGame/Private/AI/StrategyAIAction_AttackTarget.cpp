@@ -1,11 +1,14 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+
+#include "AI/StrategyAIAction_AttackTarget.h"
+//#include "StrategyGame.h"
 
 #include "Navigation/PathFollowingComponent.h"
 #include "Engine/HitResult.h"
 
-#include "AI/StrategyAIAction_AttackTarget.h"
+
 #include "AI/StrategyAIController.h"
 #include "VisualLogger/VisualLogger.h"
 
@@ -108,7 +111,7 @@ void UStrategyAIAction_AttackTarget::OnMoveCompleted()
 	if (MyAIController->GetPathFollowingComponent())
 	{
         UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
-        //MyAIController->GetPathFollowingComponent()->AbortMove(TEXT("close enought")); //tootzoe
+        MyAIController->GetPathFollowingComponent()->AbortMove(*MyAIController , FPathFollowingResultFlags::Success);
 	}
 }
 
@@ -124,7 +127,7 @@ void UStrategyAIAction_AttackTarget::NotifyBump(FHitResult const& Hit)
 		if (MyAIController->GetPathFollowingComponent())
 		{
              UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
-            // MyAIController->GetPathFollowingComponent()->AbortMove(TEXT("Bump"));  //tootzoe
+             MyAIController->GetPathFollowingComponent()->AbortMove(*HitChar , FPathFollowingResultFlags::MovementStop);
 		}
 	}
 }
@@ -161,7 +164,7 @@ void UStrategyAIAction_AttackTarget::Abort()
 	if (bMovingToTarget && MyAIController->GetPathFollowingComponent())
 	{
          UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
-        //MyAIController->GetPathFollowingComponent()->AbortMove(TEXT("abort attack"));  //tootzoe
+         MyAIController->GetPathFollowingComponent()->AbortMove(*MyAIController ,  FPathFollowingResultFlags::UserAbort );
 	}
 	bMovingToTarget = false;
 	MyAIController->ClearFocus(EAIFocusPriority::Gameplay);

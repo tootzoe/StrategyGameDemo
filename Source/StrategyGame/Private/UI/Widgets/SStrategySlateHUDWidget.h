@@ -81,10 +81,10 @@ protected:
 	FReply OnCheatAddGold() const;
 
 	/** exits the game */
-	void ExitGame() const;
+    void ExitGame()  ;
 
 	/** returns to the main menu */
-	void ReturnToMainMenu() const;
+    void ReturnToMainMenu()  ;
 
 	/** should we display pause menu? */
 	EVisibility GetPauseMenuBgVisibility() const;

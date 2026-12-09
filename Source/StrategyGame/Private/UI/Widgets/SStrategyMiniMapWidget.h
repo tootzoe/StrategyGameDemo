@@ -34,7 +34,9 @@ public:
 	virtual void OnMouseLeave(const FPointerEvent& MouseEvent) override;
 
 	/** OnPaint override */
-	virtual int32 OnPaint( const FPaintArgs& Args, const FGeometry& AllottedGeometry, const FSlateRect& MyClippingRect, FSlateWindowElementList& OutDrawElements, int32 LayerId, const FWidgetStyle& InWidgetStyle, bool bParentEnabled ) const override;
+    virtual int32 OnPaint( const FPaintArgs& Args, const FGeometry& AllottedGeometry,
+                           const FSlateRect& MyClippingRect, FSlateWindowElementList& OutDrawElements,
+                           int32 LayerId, const FWidgetStyle& InWidgetStyle, bool bParentEnabled ) const override;
 
 
 private:

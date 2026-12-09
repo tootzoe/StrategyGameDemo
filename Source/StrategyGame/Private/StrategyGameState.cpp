@@ -1,6 +1,10 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+#include "StrategyGameState.h"
+
+//#include "StrategyGame.h"
+
 #include "Buildings/StrategyBuilding_Brewery.h"
 #include "StrategyTypes.h"
 
@@ -59,11 +63,10 @@ void AStrategyGameState::OnActorDamaged(AActor* InActor, float Damage, AControll
 
 void AStrategyGameState::OnCharSpawned(AStrategyChar* InChar)
 {
-    // tootzoe
-    // if ( InChar && !InChar->IsPendingKill() )
-    // {
-    // 	AddChar(InChar);
-    // }
+    if ( InChar && !InChar  ->IsPendingKillPending()  )
+    {
+        AddChar(InChar);
+    }
 }
 
 FPlayerData* AStrategyGameState::GetPlayerData(uint8 TeamNum) const

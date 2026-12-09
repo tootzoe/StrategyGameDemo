@@ -1,12 +1,15 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+
+
+#include "AI/StrategyAISensingComponent.h"
+//#include "StrategyGame.h"
 
 #include "Engine/World.h"
 #include "Engine/PawnIterator.h"
 
 
-#include "AI/StrategyAISensingComponent.h"
 
 UStrategyAISensingComponent::UStrategyAISensingComponent(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer)
@@ -29,7 +32,7 @@ void UStrategyAISensingComponent::InitializeComponent()
 bool UStrategyAISensingComponent::ShouldCheckVisibilityOf(APawn *Pawn) const
 {
 	AStrategyChar* const TestChar = Cast<AStrategyChar>(Pawn);
-    return false ;// TestChar != nullptr && !TestChar->bHidden && TestChar->GetHealth() > 0 && AStrategyGameMode::OnEnemyTeam(Pawn, GetOwner()); //tootzoe
+    return   TestChar != nullptr && !TestChar->IsHidden() && TestChar->GetHealth() > 0 && AStrategyGameMode::OnEnemyTeam(Pawn, GetOwner());
 }
 
 bool UStrategyAISensingComponent::CanSenseAnything() const
@@ -46,18 +49,17 @@ void UStrategyAISensingComponent::UpdateAISensing()
 		return;
     }
 
-    // tootzoe
- //    for (FConstPawnIterator Iterator = Owner->GetWorld() ->GetPawnIterator(); Iterator; ++Iterator)
-    // {
-    // 	AStrategyChar* const TestChar = Cast<AStrategyChar>(*Iterator);
-    // 	if (!IsSensorActor(TestChar) && ShouldCheckVisibilityOf(TestChar))
-    // 	{
-    // 		if (CouldSeePawn(TestChar, true))
-    // 		{
-    // 			KnownTargets.AddUnique(TestChar);
-    // 		}
-    // 	}
-    // }
+    for (TActorIterator<APawn> Iterator  ( Owner->GetWorld()  )  ; Iterator; ++Iterator)
+    {
+        AStrategyChar* const TestChar = Cast<AStrategyChar>(*Iterator);
+        if (!IsSensorActor(TestChar) && ShouldCheckVisibilityOf(TestChar))
+        {
+            if (CouldSeePawn(TestChar, true))
+            {
+                KnownTargets.AddUnique(TestChar);
+            }
+        }
+    }
 
 	for (int32 i = KnownTargets.Num() - 1; i >= 0; i--)
 	{

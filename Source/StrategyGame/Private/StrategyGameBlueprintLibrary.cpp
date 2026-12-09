@@ -1,12 +1,14 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
+#include "StrategyGameBlueprintLibrary.h"
 
 #include "CoreMinimal.h"
 #include "Engine/World.h"
 #include "Engine/Engine.h"
 
-#include "StrategyGame.h"
-#include "StrategyGameBlueprintLibrary.h"
+#include "StrategyGameMode.h"
+#include "StrategyGameState.h"
+
 #include "UI/Widgets/SStrategyTitle.h"
 #include "StrategyProjectile.h"
 #include "Pawns/StrategyAttachment.h"
@@ -129,7 +131,7 @@ void UStrategyGameBlueprintLibrary::ToggleMinionVisibility(AStrategyChar* InMini
 	if (InMinionChar)
 	{
 		InMinionChar->SetActorEnableCollision(!InMinionChar->GetActorEnableCollision());
-        //InMinionChar->SetActorHiddenInGame(!InMinionChar ->bHidden);  //tootzoe
+        InMinionChar->SetActorHiddenInGame(!InMinionChar ->IsHidden());
 	}
 }
 
@@ -153,7 +155,9 @@ void UStrategyGameBlueprintLibrary::ShowTitle(UObject* WorldContextObject, FStri
     SAssignNew(MyGameMode->StrategyTitle,SStrategyTitle)
     .Visibility(EVisibility::HitTestInvisible)
     .OwnerWorld(MyWorld);
-    // MyGameMode->StrategyTitle->ShowTitle(FText::FromString(Localize(  TEXT("Titles"), *LocKey, TEXT("StrategyGame")))); //tootzoe
+    // MyGameMode->StrategyTitle->ShowTitle(FText::FromString( Localize (  TEXT("Titles"), *LocKey, TEXT("StrategyGame")))); //tootzoe
+     MyGameMode->StrategyTitle->ShowTitle(FText::FromString(      *LocKey  ));
+
 }
 
 void UStrategyGameBlueprintLibrary::ShowWaveTitle(UObject* WorldContextObject, int32 WaveNumber)

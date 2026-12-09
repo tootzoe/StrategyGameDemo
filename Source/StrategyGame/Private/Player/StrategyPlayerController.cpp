@@ -19,8 +19,7 @@ AStrategyPlayerController::AStrategyPlayerController(const FObjectInitializer& O
 	, bIgnoreInput(false)
 {
 	CheatClass = UStrategyCheatManager::StaticClass();
-	PrimaryActorTick.bCanEverTick = true;
-    //bHidden = false;
+    PrimaryActorTick.bCanEverTick = true;
     SetHidden(false);
 	bShowMouseCursor = true;
 }
@@ -47,16 +46,18 @@ void AStrategyPlayerController::SetupInputComponent()
 
 }
 
-void AStrategyPlayerController::GetAudioListenerPosition(FVector& OutLocation, FVector& OutFrontDir, FVector& OutRightDir)
+void AStrategyPlayerController::GetAudioListenerPosition(FVector& OutLocation, FVector& OutFrontDir, FVector& OutRightDir) const
 {
 	Super::GetAudioListenerPosition(OutLocation, OutFrontDir, OutRightDir);
 
 	AStrategyGameState const* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
-	if (GEngine && GEngine->GameViewport && GEngine->GameViewport->ViewportFrame && MyGameState != NULL && MyGameState->MiniMapCamera.IsValid())
+
+    if (GEngine && GEngine->GameViewport && GEngine->GameViewport->Viewport && MyGameState != NULL && MyGameState->MiniMapCamera.IsValid())
 	{
 		// Set Listener position to be the center of the viewport, projected into the game world.
 
-		FViewport* const Viewport = GEngine->GameViewport->ViewportFrame->GetViewport();
+        //FViewport* const Viewport = GEngine->GameViewport->ViewportFrame->GetViewport();
+        FViewport* const Viewport = reinterpret_cast  < FViewport *  >( GEngine->GameViewport->Viewport );
 		if (Viewport)
 		{
 			FVector2D const ScreenRes = Viewport->GetSizeXY();
@@ -129,7 +130,8 @@ void AStrategyPlayerController::ProcessPlayerInput(const float DeltaTime, const 
 			{
 				if( LocalPlayer->ViewportClient != NULL )
 				{
-					const FIntPoint ViewportSize = LocalPlayer->ViewportClient->Viewport->GetSizeXY();
+                const FViewport* const Viewport = reinterpret_cast  < FViewport *  >( GEngine->GameViewport->Viewport );
+                    const FIntPoint ViewportSize = Viewport->GetSizeXY() ;// LocalPlayer->ViewportClient->Viewport->GetSizeXY();
 					const uint32 ViewTop = FMath::TruncToInt(LocalPlayer->Origin.Y * ViewportSize.Y);
 					const uint32 ViewBottom = ViewTop + FMath::TruncToInt(LocalPlayer->Size.Y * ViewportSize.Y);
 

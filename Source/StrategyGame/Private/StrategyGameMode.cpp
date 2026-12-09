@@ -1,6 +1,8 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+#include "StrategyGameMode.h"
+
 #include "Buildings/StrategyBuilding.h"
 #include "Pawns/StrategySpectatorPawn.h"
 #include "Interfaces/StrategyTeamInterface.h"
@@ -21,6 +23,7 @@ AStrategyGameMode::AStrategyGameMode(const FObjectInitializer& ObjectInitializer
 	{
 		GEngine->GameViewport->SetSuppressTransitionMessage(true);
 	}
+
 }
 
 // internal

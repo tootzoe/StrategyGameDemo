@@ -1,7 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "SStrategyMenuWidget.h"
+//#include "StrategyGame.h"
+
 #include "Engine/Console.h"
 #include "Menu/StrategyMenuHUD.h"
 #include "StrategyMenuItem.h"
@@ -21,7 +23,7 @@ void SStrategyMenuWidget::Construct(const FArguments& InArgs)
 	bControlsLocked = false;
 	SelectedIndex = 0;
 	MyMenuHUD = InArgs._MenuHUD;
-    //Visibility.Bind(this, &SStrategyMenuWidget::GetVisibility); //tootzoe
+  //  Visibility.Bind(this, &SStrategyMenuWidget::GetVisibility); //tootzoe
 	UIScale.Bind(this, &SStrategyMenuWidget::GetUIScale);
 	MenuPaddingX = 80.0f;
 	MenuPaddingY = 30.0f;
@@ -150,7 +152,7 @@ FVector2D SStrategyMenuWidget::GetTopDecorPosition() const
 	const float WidgetWidth = BoxWidth + MenuPaddingX * 2;
 	const float WidgetHeight = LeftBox->GetDesiredSize().Y + MenuPaddingY * 2;
 	const float Scale = UIScale.Get();
-	const FVector2D& ImgSize = TopDecorImage->GetDesiredSize();
+    const FVector2f& ImgSize = TopDecorImage->GetDesiredSize();
 	const float SlideInAnimProgress = ButtonsPosXCurve.GetLerp();
 	const float ScrolloutAnimProgress = LeftMenuScrollOutCurve.GetLerp();
 

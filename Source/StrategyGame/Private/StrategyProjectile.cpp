@@ -5,7 +5,7 @@
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Engine/HitResult.h"
 
-#include "StrategyGame.h"
+//#include "StrategyGame.h"
 #include "StrategyProjectile.h"
 
 AStrategyProjectile::AStrategyProjectile(const FObjectInitializer& ObjectInitializer) 
@@ -29,10 +29,12 @@ AStrategyProjectile::AStrategyProjectile(const FObjectInitializer& ObjectInitial
 	CollisionComp->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
 	CollisionComp->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
     //CollisionComp->bCanEverAffectNavigation = false;  // tootzoe
+
 	RootComponent = CollisionComp;
 
 	MovementComp = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
-    // MovementComp->UpdatedComponent = CollisionComp;//tootzoe
+    // MovementComp->UpdatedComponent = CollisionComp;
+    MovementComp->SetUpdatedComponent(CollisionComp);     ;
 	MovementComp->ProjectileGravityScale = 0.0f;
 
 	DamageType = UDamageType::StaticClass();
@@ -68,9 +70,9 @@ void AStrategyProjectile::NotifyActorBeginOverlap(class AActor* OtherActor)
 	const AStrategyChar* HitChar = Cast<AStrategyChar>(OtherActor);
 	if (HitChar && HitChar->GetTeamNum() > EStrategyTeam::Unknown && HitChar->GetTeamNum() != GetTeamNum())
 	{
-		FHitResult PawnHit;
+        FHitResult PawnHit ;
 
-       // PawnHit .GetActor()   = HitChar; //tootzoe
+       // PawnHit.HitObjectHandle.   .SetCachedActor(    HitChar);  //tootzoe
 		PawnHit.Component = HitChar->GetCapsuleComponent();
 		PawnHit.bBlockingHit = true;
 		PawnHit.Location = PawnHit.ImpactPoint = GetActorLocation();
@@ -117,15 +119,16 @@ uint8 AStrategyProjectile::GetTeamNum() const
 	return MyTeamNum;
 }
 
+
+#include "Components/ActorComponent.h"
 void AStrategyProjectile::PostLoad()
 {
 	Super::PostLoad();
 	// only do this for BP
 	if(IsTemplate() && RootComponent)
-	{
-        //tootzoe
-  //       RootComponent->RelativeRotation = FRotator::ZeroRotator;
-        // RootComponent->RelativeLocation = FVector::ZeroVector;
+    {
+        RootComponent->SetRelativeRotation  (FRotator::ZeroRotator) ;
+        RootComponent->SetRelativeLocation  ( FVector::ZeroVector);
 
 
 	}

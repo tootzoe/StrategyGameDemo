@@ -109,7 +109,8 @@ protected:
 	 * @param	
      */
     // tootzoe
-      virtual void GetAudioListenerPosition(FVector& Location, FVector& FrontDir, FVector& RightDir) ; // override;
+      virtual void GetAudioListenerPosition(FVector& Location, FVector& FrontDir, FVector& RightDir) const override;
+     // virtual void GetAudioListenerPosition(FVector& OutLocation, FVector& OutFrontDir, FVector& OutRightDir) const;
 
 private:
 	/** Helper to return cast version of Spectator pawn. */		

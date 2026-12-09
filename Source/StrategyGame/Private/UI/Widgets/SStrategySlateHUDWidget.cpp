@@ -1,7 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
 #include "SStrategySlateHUDWidget.h"
+
+//#include "StrategyGame.h"
+
 #include "SStrategyActionGrid.h"
 #include "SStrategyButtonWidget.h"
 #include "StrategyHelpers.h"
@@ -237,16 +239,16 @@ FSlateColor SStrategySlateHUDWidget::GetOverlayColor() const
 
 	FLinearColor Result(0,0,0,0.3f);
 
-    //tootzoe
-    // const float PosExiting = FMath::Max(MenuHelper::GetSoundPlaybackPosition(OwnerHUD->PlayerOwner->GetWorld(),HUDSounds.ExitGameSound, ExitGameTimerHandle),
-    // 					     MenuHelper::GetSoundPlaybackPosition(OwnerHUD->PlayerOwner->GetWorld(),HUDSounds.ExitGameSound, ReturnToMainMenuTimerHandle));
+
+    const float PosExiting = FMath::Max(MenuHelper::GetSoundPlaybackPosition(OwnerHUD->PlayerOwner->GetWorld(),HUDSounds.ExitGameSound, ExitGameTimerHandle),
+      MenuHelper::GetSoundPlaybackPosition(OwnerHUD->PlayerOwner->GetWorld(),HUDSounds.ExitGameSound, ReturnToMainMenuTimerHandle));
 
 
- //    Result.A = 0.3f + 0.7f * PosExiting;
-    // if (PosExiting > 0.95f)
-    // {
-    // 	OwnerHUD->ShowBlackScreen();
-    // }
+    Result.A = 0.3f + 0.7f * PosExiting;
+    if (PosExiting > 0.95f)
+    {
+        OwnerHUD->ShowBlackScreen();
+    }
 
 
 	return Result;
@@ -471,15 +473,15 @@ FReply SStrategySlateHUDWidget::OnExitGame()
 		PauseMenuButtons[i]->DeferredHide();
 	}
 	const FStrategyHUDSoundsStyle& HUDSounds = FStrategyStyle::Get().GetWidgetStyle<FStrategyHUDSoundsStyle>("DefaultStrategyHUDSoundsStyle");
-    //tootzoe
-    //ExitGameTimerHandle = MenuHelper::PlaySoundAndCallSP(OwnerHUD->PlayerOwner->GetWorld(), HUDSounds.ExitGameSound, this, &SStrategySlateHUDWidget::ExitGame);
+
+    ExitGameTimerHandle = MenuHelper::PlaySoundAndCallSP(OwnerHUD->PlayerOwner->GetWorld(), HUDSounds.ExitGameSound, this, &SStrategySlateHUDWidget::ExitGame);
 
 
     return FReply::Handled();
 }
 
 
-void SStrategySlateHUDWidget::ExitGame() const
+void SStrategySlateHUDWidget::ExitGame()
 {
 	AStrategyGameMode* const MyGame = OwnerHUD->GetWorld()->GetAuthGameMode<AStrategyGameMode>();
 	if (MyGame != NULL)
@@ -501,13 +503,13 @@ FReply SStrategySlateHUDWidget::OnReturnToMainMenu()
 		PauseMenuButtons[i]->DeferredHide();
 	}
 	const FStrategyHUDSoundsStyle& HUDSounds = FStrategyStyle::Get().GetWidgetStyle<FStrategyHUDSoundsStyle>("DefaultStrategyHUDSoundsStyle");
-    //tootzoe
-    //ReturnToMainMenuTimerHandle = MenuHelper::PlaySoundAndCallSP(OwnerHUD->PlayerOwner->GetWorld(), HUDSounds.ExitGameSound, this, &SStrategySlateHUDWidget::ReturnToMainMenu);
+
+     ReturnToMainMenuTimerHandle = MenuHelper::PlaySoundAndCallSP(OwnerHUD->PlayerOwner->GetWorld(), HUDSounds.ExitGameSound, this, &SStrategySlateHUDWidget::ReturnToMainMenu);
 
     return FReply::Handled();
 }
 
-void SStrategySlateHUDWidget::ReturnToMainMenu() const
+void SStrategySlateHUDWidget::ReturnToMainMenu()
 {
 	AStrategyGameMode* const MyGame = OwnerHUD->GetWorld()->GetAuthGameMode<AStrategyGameMode>();
 	if (MyGame != NULL)

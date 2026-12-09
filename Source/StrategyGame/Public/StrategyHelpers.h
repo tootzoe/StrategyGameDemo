@@ -3,7 +3,7 @@
 
 
 
-#include "StrategyGame.h"
+//#include "StrategyGame.h"
 #include "UI/Menu/StrategyMenuItem.h"
 #include "UI/Menu/SStrategyMenuItem.h"
 
@@ -29,44 +29,41 @@ public:
 
 namespace MenuHelper
 {
-
- //tootzoe
-#if 0
 	template< class UserClass >	
-	FORCEINLINE FTimerHandle PlaySoundAndCall(UWorld* World, const FSlateSound& Sound, UserClass* inObj, typename FStrategyMenuItem::FOnConfirmMenuItem::TUObjectMethodDelegate< UserClass >::FMethodPtr inMethod)
+    FORCEINLINE FTimerHandle PlaySoundAndCall(UWorld* World, const FSlateSound& Sound, UserClass* inObj  , typename FStrategyMenuItem::FOnConfirmMenuItem::TMethodPtr<UserClass> inMethod )
 	{
 		FSlateApplication::Get().PlaySound(Sound);
 
 		FTimerHandle Result;
 		const float SoundDuration = FMath::Max(FSlateApplication::Get().GetSoundDuration(Sound), 0.1f);
-		World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateUObject(inObj, inMethod),SoundDuration, false);
+        World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateUObject(inObj, inMethod),SoundDuration, false);
 
 		return Result;
 	}
 
 	template< class UserClass >	
-	FORCEINLINE FTimerHandle PlaySoundAndCallSP(UWorld* World, const FSlateSound& Sound, UserClass* inObj, typename FStrategyMenuItem::FOnConfirmMenuItem::TSPMethodDelegate< UserClass >::FMethodPtr inMethod)
+    FORCEINLINE FTimerHandle PlaySoundAndCallSP(UWorld* World, const FSlateSound& Sound, UserClass* inObj, typename FStrategyMenuItem::FOnConfirmMenuItem::TMethodPtr<UserClass> inMethod)
 	{
 		FSlateApplication::Get().PlaySound(Sound);
 
 		FTimerHandle Result;
 		const float SoundDuration = FMath::Max(FSlateApplication::Get().GetSoundDuration(Sound), 0.1f);
-		World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateSP(inObj, inMethod),SoundDuration, false);
+        World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateSP(inObj, inMethod),SoundDuration, false);
 
 		return Result;
 	}
 
-	template< class UserClass >	
-	FORCEINLINE FTimerHandle PlaySoundAndCallSP(UWorld* World, const FSlateSound& Sound, UserClass* inObj, typename FStrategyMenuItem::FOnConfirmMenuItem::TSPMethodDelegate_Const< UserClass >::FMethodPtr inMethod)
-	{
-		FSlateApplication::Get().PlaySound(Sound);
+    // template< class UserClass >
+ //    FORCEINLINE FTimerHandle PlaySoundAndCallSP(UWorld* World, const FSlateSound& Sound, UserClass* inObj, typename FStrategyMenuItem::FOnConfirmMenuItem::TMethodPtr<UserClass> inMethod)
+    // {
+    // 	FSlateApplication::Get().PlaySound(Sound);
 
-		FTimerHandle Result;
-		const float SoundDuration = FMath::Max(FSlateApplication::Get().GetSoundDuration(Sound), 0.1f);
-		World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateSP(inObj, inMethod),SoundDuration, false);
+    // 	FTimerHandle Result;
+    // 	const float SoundDuration = FMath::Max(FSlateApplication::Get().GetSoundDuration(Sound), 0.1f);
+ //        World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateSP(inObj, inMethod),SoundDuration, false);
 
-		return Result;
-	}
+    // 	return Result;
+    // }
 
 	FORCEINLINE float GetSoundPlaybackPosition(UWorld* World, const FSlateSound& Sound, FTimerHandle inHandle)
 	{
@@ -74,6 +71,5 @@ namespace MenuHelper
 		return World->GetTimerManager().GetTimerElapsed(inHandle) / SoundDuration;
 	}
 
-#endif
 
 }

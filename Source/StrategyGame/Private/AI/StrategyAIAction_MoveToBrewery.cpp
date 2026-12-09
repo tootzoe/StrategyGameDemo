@@ -1,7 +1,10 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+
 #include "AI/StrategyAIAction_MoveToBrewery.h"
+//#include "StrategyGame.h"
+#include "Navigation/PathFollowingComponent.h"
 #include "AI/StrategyAIController.h"
 #include "Buildings/StrategyBuilding_Brewery.h"
 #include "AI/StrategyAIDirector.h"
@@ -33,7 +36,7 @@ void UStrategyAIAction_MoveToBrewery::Abort()
 	if (MyAIController->GetPathFollowingComponent())
 	{
          UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
-        //MyAIController->GetPathFollowingComponent()->AbortMove(TEXT("abort brewery"));  //tootzoe
+         MyAIController->GetPathFollowingComponent()->AbortMove(*MyAIController , FPathFollowingResultFlags::MovementStop);
 	}
 	MyAIController->UnregisterMovementEventDelegate();
 }

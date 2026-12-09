@@ -1,8 +1,14 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
 #include "SStrategyButtonWidget.h"
+//#include "StrategyGame.h"
+
 #include "StrategyHelpers.h"
+
+#include "Engine/Texture2DDynamic.h"
+
+
 
 void SStrategyButtonWidget::Construct(const FArguments& InArgs)
 {
@@ -148,9 +154,38 @@ void SStrategyButtonWidget::SetImage(UTexture2D* Texture)
 {
 	if (Texture != NULL)
 	{
+
+
+    FTexture2DDynamicCreateInfo Texture2DDynamicCreateInfo;
+    Texture2DDynamicCreateInfo.Filter = Texture->Filter;
+    Texture2DDynamicCreateInfo.Format = Texture->GetPixelFormat();
+    Texture2DDynamicCreateInfo.bIsResolveTarget = false;
+    Texture2DDynamicCreateInfo.bSRGB = Texture->SRGB;
+   UTexture2DDynamic*  DynamicTexture = UTexture2DDynamic::Create(Texture->GetSizeX(),
+                                                                    Texture->GetSizeY(),
+                                                                     Texture2DDynamicCreateInfo);
+    DynamicTexture->SetResource(Texture->GetResource());
+    DynamicTexture->SetFlags(Texture->GetFlags());
+    DynamicTexture->SetLinker(Texture->GetLinker(), Texture->GetLinkerIndex(), true);
+    DynamicTexture->SetExternalPackage(Texture->GetExternalPackage());
+    DynamicTexture->SetLightingGuid();
+
+
+// turn back to UTexture2D
+    // NewTexture = UTexture2D::CreateTransient(DynamicTexture->SizeX, DynamicTexture->SizeY, DynamicTexture->Format);
+    // NewTexture->SetResource(DynamicTexture->GetResource());
+    // NewTexture->SetFlags(DynamicTexture->GetFlags());
+    // NewTexture->SetLinker(DynamicTexture->GetLinker(), DynamicTexture->GetLinkerIndex(), true);
+    // NewTexture->SetExternalPackage(DynamicTexture->GetExternalPackage());
+    // NewTexture->SetLightingGuid();
+    // // NewTexture should be equal or similar to Texture
+
+
 		ButtonImage.Reset();
-		ButtonImage = TSharedPtr<FSlateDynamicImageBrush>(new FSlateDynamicImageBrush(Texture,
-			FVector2D(Texture->GetSizeX(),Texture->GetSizeY()),Texture->GetFName()));
+        ButtonImage = TSharedPtr<FSlateDynamicImageBrush>(new FSlateDynamicImageBrush(
+           DynamicTexture  /*Texture*/ ,
+            FVector2f(Texture->GetSizeX(),Texture->GetSizeY()),
+            Texture->GetFName()));
 		AlphaMap.Reset();
 		AlphaMap = FStrategyHelpers::CreateAlphaMapFromTexture(Texture);
 	}

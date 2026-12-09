@@ -1,9 +1,12 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
-#include "StrategyGame.h"
+
+#include "UI/StrategyHUD.h"
+//#include "StrategyGame.h"
 
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
+#include "Widgets/SViewport.h"
 
 #include "UI/Widgets/SStrategyButtonWidget.h"
 #include "UI/Widgets/SStrategySlateHUDWidget.h"
@@ -95,7 +98,11 @@ void AStrategyHUD::DrawHUD()
 
 		if (SelectedActor.IsValid())
 		{
-			ActionGridPos = FVector2D(Canvas->Project(SelectedActor->GetActorLocation())) / UIScale - (MyHUDMenuWidget->ActionButtonsWidget->GetDesiredSize())/2;
+            FVector2f tmpV2f =  (MyHUDMenuWidget->ActionButtonsWidget->GetDesiredSize()) / 2.0f;
+            FVector2D tmpV2D;
+            tmpV2D.X = FMath::TruncToInt32( tmpV2f.X);
+            tmpV2D.Y = FMath::TruncToInt32( tmpV2f.Y);
+            ActionGridPos = FVector2D(Canvas->Project(SelectedActor->GetActorLocation())) / UIScale - tmpV2D   ;
 		}
 	}
 }
@@ -109,19 +116,19 @@ void AStrategyHUD::ShowBlackScreen()
 
 void AStrategyHUD::DrawActorsHealth()
 {
-    //tootzoe
-    // for (FConstPawnIterator Iterator = GetWorld()->GetPawnIterator(); Iterator; ++Iterator)
-    // {
-    // 	AStrategyChar* TestChar = Cast<AStrategyChar>(*Iterator);
-    // 	if (TestChar != NULL && TestChar->GetHealth() > 0 )
-    // 	{
-    // 		AStrategyAIController* AIController = Cast<AStrategyAIController>(TestChar->Controller);
-    // 		if (AIController != NULL && AIController->IsLogicEnabled())
-    // 		{
-    // 			DrawHealthBar(TestChar,TestChar->GetHealth()/(float)TestChar->GetMaxHealth(),18*UIScale);
-    // 		}
-    // 	}
-    // }
+   // for (FConstPawnIterator Iterator = GetWorld()->GetPawnIterator(); Iterator; ++Iterator)
+     for (TActorIterator<APawn> Iterator  ( GetWorld()  )  ; Iterator; ++Iterator)
+    {
+        AStrategyChar* TestChar = Cast<AStrategyChar>(*Iterator);
+        if (TestChar != NULL && TestChar->GetHealth() > 0 )
+        {
+            AStrategyAIController* AIController = Cast<AStrategyAIController>(TestChar->Controller);
+            if (AIController != NULL && AIController->IsLogicEnabled())
+            {
+                DrawHealthBar(TestChar,TestChar->GetHealth()/(float)TestChar->GetMaxHealth(),18*UIScale);
+            }
+        }
+    }
 
 
 	AStrategyGameState* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
@@ -164,44 +171,44 @@ void AStrategyHUD::DrawMiniMap()
 		const FRotationMatrix RotationMatrix(FRotator(0,BaseRotation-RotOrg.Roll,0));
 		const FVector2D Offset(MiniMapMargin * UIScale + (MapWidth/2.0f), Canvas->ClipY - (MapHeight/2.0f) - MiniMapMargin * UIScale );
 
-        //tootzoe
-        // if (MiniMapTexture)
-        // {
-        // 	FCanvasTileItem MapTileItem( FVector2D( 0.0f, 0.0f), FVector2D( 0.0f, 0.0f ), FLinearColor::White );
-        // 	MapTileItem.Texture = MiniMapTexture->Resource;
-        // 	MapTileItem.Size = FVector2D( MapWidth, MapHeight );
-        // 	MapTileItem.BlendMode = SE_BLEND_Opaque;
-        // 	Canvas->DrawItem( MapTileItem, FVector2D( MiniMapMargin * UIScale, Canvas->ClipY - MapHeight - MiniMapMargin * UIScale ) );
-        // }
+        if (MiniMapTexture)
+        {
+            FCanvasTileItem MapTileItem( FVector2D( 0.0f, 0.0f), FVector2D( 0.0f, 0.0f ), FLinearColor::White );
+            MapTileItem.Texture = MiniMapTexture  ->GetResource();
+            MapTileItem.Size = FVector2D( MapWidth, MapHeight );
+            MapTileItem.BlendMode = SE_BLEND_Opaque;
+            Canvas->DrawItem( MapTileItem, FVector2D( MiniMapMargin * UIScale, Canvas->ClipY - MapHeight - MiniMapMargin * UIScale ) );
+        }
 
-        // FCanvasTileItem TileItem( FVector2D( 0.0f, 0.0f), FVector2D( 0.0f, 0.0f ), FLinearColor::White );
-        // TileItem.Size = FVector2D( 6 * UIScale, 6 * UIScale );
+        FCanvasTileItem TileItem( FVector2D( 0.0f, 0.0f), FVector2D( 0.0f, 0.0f ), FLinearColor::White );
+        TileItem.Size = FVector2D( 6 * UIScale, 6 * UIScale );
 
-        //tootzoe
-        // for (FConstPawnIterator Iterator = GetWorld()->GetPawnIterator(); Iterator; ++Iterator)
-        // {
-        // 	AStrategyChar* TestChar = Cast<AStrategyChar>(*Iterator);
-        // 	if (TestChar != NULL && TestChar->GetHealth() > 0 )
-        // 	{
-        // 		AStrategyAIController* AIController = Cast<AStrategyAIController>(TestChar->Controller);
-        // 		if (AIController != NULL && AIController->IsLogicEnabled())
-        // 		{
-        // 			FLinearColor DrawColor;
-        // 			if (PC != NULL && TestChar->GetTeamNum() == PC->GetTeamNum())
-        // 			{
-        // 				DrawColor = FColor( 49, 137, 253, 255);
-        // 			}
-        // 			else
-        // 			{
-        // 				DrawColor = FColor( 242, 114, 16, 255);
-        // 			}
-        // 			const FVector CenterRelativeLocation = RotationMatrix.TransformPosition(TestChar->GetActorLocation() - WorldCenter);
-        // 			const FVector2D MiniMapPoint = FVector2D(CenterRelativeLocation.X / WorldExtent.X, CenterRelativeLocation.Y / WorldExtent.Y);
-        // 			TileItem.SetColor( DrawColor );
-        // 			Canvas->DrawItem( TileItem, FVector2D( Offset.X + MiniMapPoint.X * (MapWidth/2.0f), Offset.Y + MiniMapPoint.Y * (MapHeight/2.0f) ) );
-        // 		}
-        // 	}
-        // }
+
+      //  for (FConstPawnIterator Iterator = GetWorld()->GetPawnIterator(); Iterator; ++Iterator)
+         for (TActorIterator<APawn> Iterator  (  GetWorld()  )  ; Iterator; ++Iterator)
+        {
+            AStrategyChar* TestChar = Cast<AStrategyChar>(*Iterator);
+            if (TestChar != NULL && TestChar->GetHealth() > 0 )
+            {
+                AStrategyAIController* AIController = Cast<AStrategyAIController>(TestChar->Controller);
+                if (AIController != NULL && AIController->IsLogicEnabled())
+                {
+                    FLinearColor DrawColor;
+                    if (PC != NULL && TestChar->GetTeamNum() == PC->GetTeamNum())
+                    {
+                        DrawColor = FColor( 49, 137, 253, 255);
+                    }
+                    else
+                    {
+                        DrawColor = FColor( 242, 114, 16, 255);
+                    }
+                    const FVector CenterRelativeLocation = RotationMatrix.TransformPosition(TestChar->GetActorLocation() - WorldCenter);
+                    const FVector2D MiniMapPoint = FVector2D(CenterRelativeLocation.X / WorldExtent.X, CenterRelativeLocation.Y / WorldExtent.Y);
+                    TileItem.SetColor( DrawColor );
+                    Canvas->DrawItem( TileItem, FVector2D( Offset.X + MiniMapPoint.X * (MapWidth/2.0f), Offset.Y + MiniMapPoint.Y * (MapHeight/2.0f) ) );
+                }
+            }
+        }
 
 
 		ULocalPlayer* MyPlayer =  Cast<ULocalPlayer>(PC->Player);
@@ -263,7 +270,7 @@ void AStrategyHUD::BuildMenuWidgets()
 			if(GameViewportWidget.IsValid())
 			{
                 //tootzoe
-                //GameViewportWidget->SetWidgetToFocusOnActivate(MyHUDMenuWidget);
+              //  GameViewportWidget.Get()  ->SetWidgetToFocusOnActivate(MyHUDMenuWidget);
 			}
 		}
 	}
@@ -320,29 +327,27 @@ void AStrategyHUD::HideAllActionButtons(bool bInstantHide)
 
 void AStrategyHUD::DrawLives() const
 {
-    //tootzoe
-    // AStrategyGameState const* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
-    // AStrategyBuilding_Brewery const* const Brewery = MyGameState ? MyGameState->GetPlayerData(EStrategyTeam::Player)->Brewery.Get() : NULL;
+    AStrategyGameState const* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
+    AStrategyBuilding_Brewery const* const Brewery = MyGameState ? MyGameState->GetPlayerData(EStrategyTeam::Player)->Brewery.Get() : NULL;
 
-    // uint8 const Lives = Brewery ? Brewery->GetNumberOfLives() : 0;
+    uint8 const Lives = Brewery ? Brewery->GetNumberOfLives() : 0;
 
-    // float const TextureDrawWidth = LivesTexture->GetSurfaceWidth() * UIScale;
-    // float const TextureDrawHeight =  LivesTexture->GetSurfaceHeight() * UIScale;
+    float const TextureDrawWidth = LivesTexture->GetSurfaceWidth() * UIScale;
+    float const TextureDrawHeight =  LivesTexture->GetSurfaceHeight() * UIScale;
 
-    // FCanvasTileItem TileItem(FVector2D(0,0), LivesTexture->Resource,
-    // 						 FVector2D(TextureDrawWidth, TextureDrawHeight), FLinearColor::White );
-    // TileItem.BlendMode = SE_BLEND_Translucent;
-    // for (int32 i=0; i < Lives; i++)
-    // {
-    // 	TileItem.Position = FVector2D(Canvas->ClipX - Lives*TextureDrawWidth + i*TextureDrawWidth, 0);
-    // 	Canvas->DrawItem(TileItem);
-    // }
+    FCanvasTileItem TileItem(FVector2D(0,0), LivesTexture->GetResource(),
+                             FVector2D(TextureDrawWidth, TextureDrawHeight), FLinearColor::White );
+    TileItem.BlendMode = SE_BLEND_Translucent;
+    for (int32 i=0; i < Lives; i++)
+    {
+        TileItem.Position = FVector2D(Canvas->ClipX - Lives*TextureDrawWidth + i*TextureDrawWidth, 0);
+        Canvas->DrawItem(TileItem);
+    }
 }
 
 void AStrategyHUD::DrawHealthBar(AActor* ForActor, float HealthPercentage, int32 BarHeight, int32 OffsetY) const
 {
-#if 0
-    //tootzoe
+
 	FBox BB = ForActor->GetComponentsBoundingBox();
 	FVector Center = BB.GetCenter();
 	FVector Extent = BB.GetExtent();
@@ -376,7 +381,7 @@ void AStrategyHUD::DrawHealthBar(AActor* ForActor, float HealthPercentage, int32
 	} 
 	float X = Center2D.X - HealthBarLength/2;
 	float Y = Center2D.Y + OffsetY;
-	FCanvasTileItem TileItem( FVector2D( X, Y ), HealthBarTexture->Resource, FVector2D( HealthBarLength * HealthPercentage,  BarHeight ), FLinearColor::White );
+    FCanvasTileItem TileItem( FVector2D( X, Y ), HealthBarTexture->GetResource(), FVector2D( HealthBarLength * HealthPercentage,  BarHeight ), FLinearColor::White );
 	TileItem.BlendMode = SE_BLEND_Translucent;
 	TileItem.UV1 = FVector2D(HealthPercentage, 1.0f);
 
@@ -385,13 +390,12 @@ void AStrategyHUD::DrawHealthBar(AActor* ForActor, float HealthPercentage, int32
 	X = Center2D.X-HealthBarLength/2 + HealthBarLength * HealthPercentage;
 	Y = Center2D.Y + OffsetY;
 	TileItem.Position = FVector2D( X, Y );
-	TileItem.Texture = BarFillTexture->Resource;
+    TileItem.Texture = BarFillTexture->GetResource();
 	TileItem.UV1 = FVector2D(1.0f, 1.0f);
 	TileItem.Size = FVector2D( HealthBarLength * (1.0f - HealthPercentage), BarHeight );
 	TileItem.SetColor(FLinearColor(0.5f, 0.5f, 0.5f, 0.5f));
 	Canvas->DrawItem( TileItem );	
 
-#endif
 }
 
 

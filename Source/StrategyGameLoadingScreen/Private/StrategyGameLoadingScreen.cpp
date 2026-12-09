@@ -12,18 +12,22 @@
 
 struct FStrategyGameLoadingScreenBrush : public FSlateDynamicImageBrush, public FGCObject
 {
-	FStrategyGameLoadingScreenBrush( const FName InTextureName, const FVector2D& InImageSize )
+    FStrategyGameLoadingScreenBrush( const FName InTextureName, const FVector2f& InImageSize )
 		: FSlateDynamicImageBrush( InTextureName, InImageSize )
 	{
         auto ResourceObject1 = LoadObject<UObject>( NULL, *InTextureName.ToString() );
         SetResourceObject(ResourceObject1);
 	}
 
+    virtual FString GetReferencerName() const override { return TEXT("StrategyGameLoadingScreenBrush");}
+
 	virtual void AddReferencedObjects(FReferenceCollector& Collector)
 	{
         if( GetResourceObject() )
 		{
-            Collector.AddReferencedObject(GetResourceObject());
+           TObjectPtr<  UObject> tmpPt(GetResourceObject());
+            Collector.AddReferencedObject (  tmpPt       );
+
 		}
 	}
 };
@@ -39,7 +43,7 @@ public:
 	{
 		static const FName LoadingScreenName(TEXT("/Game/UI/MainMenu/StrategyGame_LoadingScreen.StrategyGame_LoadingScreen"));
 
-		LoadingScreenBrush = MakeShareable( new FStrategyGameLoadingScreenBrush( LoadingScreenName, FVector2D(1920,1080) ) );
+        LoadingScreenBrush = MakeShareable( new FStrategyGameLoadingScreenBrush( LoadingScreenName, FVector2f(1920.f,1080.f) ) );
 
 		ChildSlot
 		[

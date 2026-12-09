@@ -68,8 +68,8 @@ public:
 	// End AActor Interface
 
 	// Begin Controller Interface
-    //virtual void Possess(APawn* inPawn) override;  // tootzoe
-    // virtual void UnPossess() override; // tootzoe
+    virtual void OnPossess(APawn* inPawn) override;
+      virtual void OnUnPossess() override;
 	// End Controller Interface
 
 	// Begin AIController Interface

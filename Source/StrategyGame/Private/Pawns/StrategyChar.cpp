@@ -1,9 +1,9 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
 
-#include "CoreMinimal.h"
+#include "Pawns/StrategyChar.h"
 
-#include "StrategyGame.h"
+//#include "StrategyGame.h"
 
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/DamageEvents.h"
@@ -153,9 +153,9 @@ void AStrategyChar::FellOutOfWorld(const UDamageType& DamageType)
 void AStrategyChar::Die(float KillingDamage, FDamageEvent const& DamageEvent, AController* Killer, AActor* DamageCauser)
 {
 	if ( bIsDying										// already dying
-    //	|| IsPendingKill()								// already destroyed  //tootzoe
+        || IsPendingKillPending()								// already destroyed
 		|| GetWorld()->GetAuthGameMode() == nullptr
-        //|| GetWorld()->GetAuthGameMode()->GetMatchState() == MatchState::LeavingMap  //tootzoe
+        || GetWorld()->GetAuthGameMode<AGameMode>()  ->GetMatchState() == MatchState::LeavingMap
          )	// level transition occurring
 	{
 		return;
@@ -246,7 +246,7 @@ void AStrategyChar::SetWeaponAttachment(UStrategyAttachment* Weapon)
 		if (WeaponSlot )
 		{
 			WeaponSlot->RegisterComponent();
-            //WeaponSlot->AttachTo(GetMesh(), WeaponSlot->AttachPoint);  //tootzoe
+            WeaponSlot->SetupAttachment( GetMesh(), WeaponSlot->AttachPoint);
 			UpdatePawnData();
 			UpdateHealth();
 		}
@@ -267,7 +267,7 @@ void AStrategyChar::SetArmorAttachment(UStrategyAttachment* Armor)
 		if (ArmorSlot )
 		{
 			ArmorSlot->RegisterComponent();
-            //ArmorSlot->AttachTo(GetMesh(), ArmorSlot->AttachPoint);  //tootzoe
+            ArmorSlot->SetupAttachment(GetMesh(), ArmorSlot->AttachPoint);
 			UpdatePawnData();
 			UpdateHealth();
 		}
