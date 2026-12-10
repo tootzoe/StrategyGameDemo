@@ -92,7 +92,7 @@ void UStrategyAIAction_AttackTarget::MoveCloser()
 	AStrategyChar* const MyChar = Cast<AStrategyChar>(MyAIController->GetPawn());
 	if( MyChar == nullptr )
 	{
-		UE_LOG(LogStrategyAI, Warning, TEXT("Invalid Char/Pawn in Move Closer")); 
+        UE_LOGF(LogStrategyAI, Warning, UTF8TEXT("Invalid Char/Pawn in Move Closer"));
 		return;
 	}
 	
@@ -114,7 +114,7 @@ void UStrategyAIAction_AttackTarget::OnMoveCompleted()
 	bMovingToTarget = false;
 	if (MyAIController->GetPathFollowingComponent())
 	{
-        UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
+        UE_LOGF(LogTemp, Warning,  ("AbortMove Here....%hs") , __func__);
         MyAIController->GetPathFollowingComponent()->AbortMove(*MyAIController , FPathFollowingResultFlags::Success);
 	}
 }
@@ -130,7 +130,7 @@ void UStrategyAIAction_AttackTarget::NotifyBump(FHitResult const& Hit)
 		bMovingToTarget = false;
 		if (MyAIController->GetPathFollowingComponent())
 		{
-             UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
+             UE_LOGF(LogTemp, Warning,  ("AbortMove Here....%hs") , __func__);
              MyAIController->GetPathFollowingComponent()->AbortMove(*HitChar , FPathFollowingResultFlags::MovementStop);
 		}
 	}
@@ -167,7 +167,7 @@ void UStrategyAIAction_AttackTarget::Abort()
 
 	if (bMovingToTarget && MyAIController->GetPathFollowingComponent())
 	{
-         UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
+         UE_LOGF(LogTemp, Warning,  ("AbortMove Here....%hs") , __func__);
          MyAIController->GetPathFollowingComponent()->AbortMove(*MyAIController ,  FPathFollowingResultFlags::UserAbort );
 	}
 	bMovingToTarget = false;

@@ -60,24 +60,26 @@ struct FPlayerData* AStrategyAIController::GetTeamData() const
     EnableLogic(true);
   }
 
-void AStrategyAIController::OnUnPossess()
-{
-    if (CurrentTarget != NULL)
-    {
-        const APawn* TargetPawn = Cast<APawn>(CurrentTarget);
-        if (TargetPawn != NULL)
-        {
-            AStrategyAIController* const AITarget = Cast<AStrategyAIController>(TargetPawn->Controller);
-            if (AITarget != NULL)
-            {
-                AITarget->UnClaimAsTarget(this);
-            }
-        }
-    }
+  void AStrategyAIController::OnUnPossess()
+  {
+	  if (CurrentTarget != NULL)
+	  {
+		  const APawn* TargetPawn = Cast<APawn>(CurrentTarget);
+		  if (TargetPawn != NULL)
+		  {
+			  AStrategyAIController* const AITarget = Cast<AStrategyAIController>(TargetPawn->Controller);
+			  if (AITarget != NULL)
+			  {
+				  AITarget->UnClaimAsTarget(this);
+			  }
+		  }
+	  }
 
-    SetActorTickEnabled(false);
-    EnableLogic(false);
-    Super::UnPossess();
+	  if (IsActorTickEnabled()) {
+	  SetActorTickEnabled(false);
+	  EnableLogic(false);
+	  Super::UnPossess();
+	}
   }
 
 uint8 AStrategyAIController::GetTeamNum() const

@@ -47,7 +47,10 @@ FSlateFontInfo SStrategyTitle::GetTitleFont() const
 	const float AnimTime = 1.0f;
 	float AnimPercentage = FMath::Min(1.0f, GetTimeAlive() / AnimTime);
 
-    ResultFont = FSlateFontInfo(FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Roboto-Regular.ttf"), FMath::TruncToInt(StartFontSize + AnimatedFontSize * AnimPercentage));
+    ResultFont = FSlateFontInfo(
+    MakeShared<const FCompositeFont>("Roboto_Regular" , FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Roboto-Regular.ttf") ,EFontHinting::Default,   EFontLoadingPolicy::LazyLoad   )
+
+    , FMath::TruncToInt(StartFontSize + AnimatedFontSize * AnimPercentage));
 
 
 

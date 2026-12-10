@@ -8,8 +8,6 @@
 #include "SlateExtras.h"
 #include "SoundDefinitions.h"
 
-
-
 #include "Player/StrategyPlayerController.h"
 
 

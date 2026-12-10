@@ -38,7 +38,7 @@ void UStrategyAIAction_MoveToBrewery::Abort()
 	Destination = FVector::ZeroVector;
 	if (MyAIController->GetPathFollowingComponent())
 	{
-         UE_LOG(LogTemp, Warning, TEXT("AbortMove Here....%hs") , __func__);
+         UE_LOGF(LogTemp, Warning,  ("AbortMove Here....%hs") , __func__);
          MyAIController->GetPathFollowingComponent()->AbortMove(*MyAIController , FPathFollowingResultFlags::MovementStop);
 	}
 	MyAIController->UnregisterMovementEventDelegate();

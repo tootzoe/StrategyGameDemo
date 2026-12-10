@@ -145,7 +145,7 @@ FVector2D SStrategyMenuWidget::GetTopDecorPosition() const
 {
 	FVector2D Result;
 
-	FVector2D CurrentViewportSize;
+    FVector2D CurrentViewportSize = FVector2D::ZeroVector;
 	if (GEngine && GEngine->GameViewport)
 	{
 		GEngine->GameViewport->GetViewportSize(CurrentViewportSize);
@@ -355,7 +355,7 @@ void SStrategyMenuWidget::Tick( const FGeometry& AllottedGeometry, const double 
 FMargin SStrategyMenuWidget::GetMenuOffset() const
 {
 	FMargin Result;
-	FVector2D CurrentViewportSize;
+    FVector2D CurrentViewportSize = FVector2D::ZeroVector;
 	if (GEngine && GEngine->GameViewport)
 	{
 		GEngine->GameViewport->GetViewportSize(CurrentViewportSize);

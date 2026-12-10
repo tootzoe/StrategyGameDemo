@@ -238,7 +238,7 @@ void AStrategyChar::SetWeaponAttachment(UStrategyAttachment* Weapon)
 		// detach any existing weapon attachment
 		if (WeaponSlot )
 		{
-			WeaponSlot->DetachFromParent();
+            WeaponSlot->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
 		}
 
 		// attach this one
@@ -260,7 +260,7 @@ void AStrategyChar::SetArmorAttachment(UStrategyAttachment* Armor)
 		// detach any existing armor attachment
 		if (ArmorSlot )
 		{
-			ArmorSlot->DetachFromParent();
+            ArmorSlot->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
 		}
 		// attach this one
 		ArmorSlot = Armor;

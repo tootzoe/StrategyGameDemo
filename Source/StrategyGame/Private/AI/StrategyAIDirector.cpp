@@ -216,13 +216,13 @@ void UStrategyAIDirector::SpawnMinions()
 			}
 			else
             {
-                UE_LOG(LogTemp, Warning, TEXT("Failed to spawn minion.") );
+                UE_LOGF(LogTemp, Warning,  ("Failed to spawn minion.") );
 			}
 		}
 		else
 		{
 			// If we dont have a class type we cannot spawn a minion. 
-            UE_LOG(LogTemp, Warning, TEXT("No minion class specified in %s. Cannot spawn minion"), *Owner->GetName() );
+            UE_LOGF(LogTemp, Warning,  ("No minion class specified in %ls. Cannot spawn minion"), *Owner->GetName() );
 		}
 		// If we failed to spawn a minion try again soon
 		if( bSpawnedNewMinion == false )

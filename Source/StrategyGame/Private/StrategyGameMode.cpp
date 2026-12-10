@@ -67,7 +67,7 @@ void AStrategyGameMode::RestartPlayer(AController* NewPlayer)
 	}
 	else
 	{
-		UE_LOG(LogGame, Warning, TEXT("Player start not found, failed to restart player"));
+        UE_LOGF(LogGame, Warning,  ("Player start not found, failed to restart player"));
 	}
 }
 

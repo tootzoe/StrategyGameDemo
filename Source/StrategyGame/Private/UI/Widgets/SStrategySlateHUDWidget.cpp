@@ -369,7 +369,10 @@ FSlateFontInfo SStrategySlateHUDWidget::GetGameResultFont() const
 	{
 		const int32 StartFontSize = 8;
 		const int32 AnimatedFontSize = 70;
-        ResultFont = FSlateFontInfo( FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Roboto-Regular.ttf"), FMath::TruncToInt(StartFontSize + AnimatedFontSize * AnimPercentage));
+        ResultFont = FSlateFontInfo(
+         MakeShared<const FCompositeFont>("Roboto_Regular" , FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Roboto-Regular.ttf") ,EFontHinting::Default,   EFontLoadingPolicy::LazyLoad   )
+        // FPaths::ProjectContentDir() / TEXT("Slate/Fonts/Roboto-Regular.ttf")
+         , FMath::TruncToInt(StartFontSize + AnimatedFontSize * AnimPercentage));
 	}
 	else
 	{

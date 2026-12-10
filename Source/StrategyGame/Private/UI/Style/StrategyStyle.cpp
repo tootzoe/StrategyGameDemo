@@ -36,7 +36,8 @@ FName FStrategyStyle::GetStyleSetName()
 #define IMAGE_BRUSH( RelativePath, ... ) FSlateImageBrush( FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".png"), __VA_ARGS__ )
 #define BOX_BRUSH( RelativePath, ... ) FSlateBoxBrush( FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".png"), __VA_ARGS__ )
 #define BORDER_BRUSH( RelativePath, ... ) FSlateBorderBrush( FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".png"), __VA_ARGS__ )
-#define TTF_FONT( RelativePath, ... ) FSlateFontInfo( FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".ttf"), __VA_ARGS__ )
+//#define TTF_FONT( RelativePath, ... ) FSlateFontInfo( FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".ttf"), __VA_ARGS__ )
+#define TTF_FONT(FnName, RelativePath, ... ) FSlateFontInfo(MakeShared<const FCompositeFont>(FnName , FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".ttf")  ,EFontHinting::Default,   EFontLoadingPolicy::LazyLoad   ), __VA_ARGS__ )
 #define OTF_FONT( RelativePath, ... ) FSlateFontInfo( FPaths::ProjectContentDir() / "Slate"/ RelativePath + TEXT(".otf"), __VA_ARGS__ )
 
 TSharedRef< FSlateStyleSet > FStrategyStyle::Create()
@@ -47,16 +48,20 @@ TSharedRef< FSlateStyleSet > FStrategyStyle::Create()
 	const FLinearColor GoldColor(FColor(255,213,160));
 
 	// Fonts still need to be specified in code for now
-	Style.Set("StrategyGame.MenuFont", TTF_FONT("Fonts/Roboto-Black", 32));
 
-	Style.Set("StrategyGame.ResourcesTextStyle", FTextBlockStyle()
-		.SetFont(TTF_FONT("Fonts/Roboto-Regular", 40))
-		.SetColorAndOpacity(GoldColor)
-		.SetShadowColorAndOpacity(FLinearColor::Black)
-		.SetShadowOffset(FIntPoint(-1,1))
-		);
+     Style.Set("StrategyGame.MenuFont", TTF_FONT("Roboto_Black","Fonts/Roboto-Black", 32));
+    // Style.Set("StrategyGame.MenuFont", FSlateFontInfo(
+    // MakeShared<const FCompositeFont>("Roboto_Black" , FPaths::ProjectContentDir() / "Slate/Fonts/Roboto-Black.ttf"  ,EFontHinting::Default,   EFontLoadingPolicy::LazyLoad   )
+    // , 32) );
 
-	Style.Set("StrategyGame.ButtonFont", TTF_FONT("Fonts/Roboto-Black", 18));
+    Style.Set("StrategyGame.ResourcesTextStyle", FTextBlockStyle()
+        .SetFont(TTF_FONT( "Roboto_Regular", "Fonts/Roboto-Regular", 40))
+        .SetColorAndOpacity(GoldColor)
+        .SetShadowColorAndOpacity(FLinearColor::Black)
+        .SetShadowOffset(FIntPoint(-1,1))
+        );
+
+    Style.Set("StrategyGame.ButtonFont", TTF_FONT("Roboto_Black","Fonts/Roboto-Black", 18));
 
 	return StyleRef;
 }
