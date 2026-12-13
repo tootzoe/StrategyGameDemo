@@ -3,11 +3,15 @@
 
 #include "Pawns/StrategyCameraComponent.h"
 
+#include "Pawns/StrategySpectatorPawn.h"
+
 #include "StrategyGame.h"
 
 #include "StrategyHelpers.h"
 #include "Pawns/StrategySpectatorPawnMovement.h"
 #include "Player/StrategyInput.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyCameraComponent)
 
 UStrategyCameraComponent::UStrategyCameraComponent(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -242,13 +246,15 @@ void UStrategyCameraComponent::UpdateCameraBounds( const APlayerController* InPl
 
 APlayerController* UStrategyCameraComponent::GetPlayerController()
 {
-	APlayerController* Controller = NULL;
-	APawn* Owner = GetOwnerPawn();
-	if( Owner != NULL )
-	{
-		Controller = Cast<APlayerController>(Owner->GetController());
-	}
-	return Controller;
+    return GetOwnerPawn()?   Cast<APlayerController>(GetOwnerPawn()->GetController()) : nullptr;
+
+    // APlayerController* Controller = NULL;
+    // APawn* Owner = GetOwnerPawn();
+    // if( Owner != NULL )
+    // {
+    // 	Controller = Cast<APlayerController>(Owner->GetController());
+    // }
+    // return Controller;
 }
 
 APawn* UStrategyCameraComponent::GetOwnerPawn()
@@ -284,6 +290,7 @@ void UStrategyCameraComponent::SetCameraTarget(const FVector& CameraTarget)
 
 void UStrategyCameraComponent::SetZoomLevel(float NewLevel)
 {
+    UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs , NewLevel = %f min = %f, max = %f") , __func__ , NewLevel ,MinZoomLevel ,MaxZoomLevel);
 	ZoomAlpha = FMath::Clamp(NewLevel, MinZoomLevel, MaxZoomLevel);
 }
 
@@ -316,7 +323,7 @@ bool UStrategyCameraComponent::OnSwipeUpdate(const FVector2D& SwipePosition)
 {
 	bool bResult = false;
 	APlayerController* Controller = GetPlayerController();
-	if ((Controller != NULL) && (StartSwipeCoords.IsNearlyZero() == false ) )
+    if ((Controller != NULL) && (! StartSwipeCoords.IsNearlyZero()   ) )
 	{
 		FHitResult Hit;
 		if (Controller->GetHitResultAtScreenPosition(SwipePosition, COLLISION_PANCAMERA, true, Hit))
@@ -325,7 +332,7 @@ bool UStrategyCameraComponent::OnSwipeUpdate(const FVector2D& SwipePosition)
 			FVector Delta = StartSwipeCoords - NewSwipeCoords;
 			// Flatten Z axis - we are not interested in that.
 			Delta.Z = 0.0f;
-			if (Delta.IsNearlyZero() == false)
+            if ( ! Delta.IsNearlyZero()  )
 			{
 				ASpectatorPawn* SpectatorPawn = GetPlayerController()->GetSpectatorPawn();
 				if (SpectatorPawn != NULL)
@@ -344,7 +351,7 @@ bool UStrategyCameraComponent::OnSwipeUpdate(const FVector2D& SwipePosition)
 bool UStrategyCameraComponent::OnSwipeReleased(const FVector2D& SwipePosition)
 {
 	bool bResult = false;
-	if (StartSwipeCoords.IsNearlyZero() == false)
+    if ( !StartSwipeCoords.IsNearlyZero()  )
 	{
 		APlayerController* Controller = GetPlayerController();
 		if (Controller)
@@ -352,14 +359,14 @@ bool UStrategyCameraComponent::OnSwipeReleased(const FVector2D& SwipePosition)
 			FHitResult Hit;
 			if (Controller->GetHitResultAtScreenPosition(SwipePosition, COLLISION_PANCAMERA, true, Hit))
 			{
-				FVector EndSwipeCoords = Hit.ImpactPoint;
+                //FVector EndSwipeCoords = Hit.ImpactPoint;
 				bResult = true;
 			}
 		}
 		EndSwipeNow();
 	}
 
-	return false;
+    return bResult;
 }
 
 void UStrategyCameraComponent::EndSwipeNow()
@@ -369,15 +376,16 @@ void UStrategyCameraComponent::EndSwipeNow()
 
 bool UStrategyCameraComponent::AreCoordsInNoScrollZone(const FVector2D& SwipePosition)
 {
-	bool bResult = false;
+    //bool bResult = false;
 	FVector MouseCoords(SwipePosition, 0.0f);
 	for (int iZone = 0; iZone < NoScrollZones.Num(); iZone++)
 	{
 		FBox EachZone = NoScrollZones[iZone];
-		if (EachZone.IsInsideXY(MouseCoords) == true)
+        if (EachZone.IsInsideXY(MouseCoords)  )
 		{
-			bResult = true;
+            return true;
 		}
 	}
-	return bResult;
+
+    return false;
 }

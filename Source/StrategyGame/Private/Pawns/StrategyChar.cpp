@@ -3,15 +3,15 @@
 
 #include "Pawns/StrategyChar.h"
 
-//#include "StrategyGame.h"
 
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/DamageEvents.h"
 
-
-
 #include "AI/StrategyAIController.h"
 #include "Pawns/StrategyAttachment.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyChar)
+
 
 AStrategyChar::AStrategyChar(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UCharacterMovementComponent>(ACharacter::CharacterMovementComponentName)) 

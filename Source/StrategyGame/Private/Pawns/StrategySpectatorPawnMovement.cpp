@@ -3,10 +3,12 @@
 
 
 #include "Pawns/StrategySpectatorPawnMovement.h"
-//#include "StrategyGame.h"
+
 
 #include "Pawns/StrategyCameraComponent.h"
 #include "Pawns/StrategySpectatorPawn.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategySpectatorPawnMovement)
 
 
 UStrategySpectatorPawnMovement::UStrategySpectatorPawnMovement(const FObjectInitializer& ObjectInitializer)

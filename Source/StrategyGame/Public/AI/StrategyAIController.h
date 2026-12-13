@@ -25,6 +25,7 @@ class APawn;
 class AActor;
 class UStrategyAIAction;
 class UStrategyAISensingComponent;
+class UStrategyAIPerceptionComponent;
 
 UCLASS()
 class AStrategyAIController : public AAIController, public IStrategyTeamInterface
@@ -33,8 +34,12 @@ class AStrategyAIController : public AAIController, public IStrategyTeamInterfac
 
 private:
 	/** Component used to detect and respond to sight and sound events. */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Components, meta = (AllowPrivateAccess = "true"))
-	class UStrategyAISensingComponent* SensingComponent;
+    //UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Components, meta = (AllowPrivateAccess = "true"))
+    //class UStrategyAISensingComponent* SensingComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Components, meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStrategyAIPerceptionComponent> TootPercentionComponent;
+
 public:
 
 	/** List of all possible actions for this logic */
@@ -146,5 +151,6 @@ protected:
 
 public:
 	/** Returns SensingComponent subobject **/
-	FORCEINLINE UStrategyAISensingComponent* GetSensingComponent() const { return SensingComponent; }
+    //FORCEINLINE UStrategyAISensingComponent* GetSensingComponent() const { return SensingComponent; }
+   // FORCEINLINE UStrategyAIPerceptionComponent* GetPerceptionComponent() const { return PercentionComponent; }
 };

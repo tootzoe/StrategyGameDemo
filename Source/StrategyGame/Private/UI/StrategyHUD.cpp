@@ -14,6 +14,7 @@
 #include "AI/StrategyAIController.h"
 #include "Buildings/StrategyBuilding.h"
 #include "Buildings/StrategyBuilding_Brewery.h"
+#include "EngineUtils.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyHUD)
 

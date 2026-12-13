@@ -37,7 +37,8 @@ void AStrategyPlayerController::SetupInputComponent()
 	BIND_1P_ACTION(InputHandler, EGameKey::Swipe, IE_Pressed, &AStrategyPlayerController::OnSwipeStarted);
 	BIND_1P_ACTION(InputHandler, EGameKey::Swipe, IE_Repeat, &AStrategyPlayerController::OnSwipeUpdate);
 	BIND_1P_ACTION(InputHandler, EGameKey::Swipe, IE_Released, &AStrategyPlayerController::OnSwipeReleased);
-	BIND_2P_ACTION(InputHandler, EGameKey::SwipeTwoPoints, IE_Pressed, &AStrategyPlayerController::OnSwipeTwoPointsStarted);
+    //
+    BIND_2P_ACTION(InputHandler, EGameKey::SwipeTwoPoints, IE_Pressed, &AStrategyPlayerController::OnSwipeTwoPointsStarted);
 	BIND_2P_ACTION(InputHandler, EGameKey::SwipeTwoPoints, IE_Repeat, &AStrategyPlayerController::OnSwipeTwoPointsUpdate);
 	BIND_2P_ACTION(InputHandler, EGameKey::Pinch, IE_Pressed, &AStrategyPlayerController::OnPinchStarted);
 	BIND_2P_ACTION(InputHandler, EGameKey::Pinch, IE_Repeat, &AStrategyPlayerController::OnPinchUpdate);
@@ -388,3 +389,12 @@ void AStrategyPlayerController::MouseReleasedOverMinimap()
 		GetCameraComponent()->EndSwipeNow();
 	}
 }
+
+
+// bool AStrategyPlayerController::InputTouch(const FTouchId TouchId, const ETouchType::Type Type, const FVector2D &TouchLocation, const float Force, const uint64 Timestamp)
+// {
+
+//     UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs TouchId fingerIdx: %d , type: %d ") , __func__, TouchId.GetIndex(), Type);
+
+//     return true;
+// }

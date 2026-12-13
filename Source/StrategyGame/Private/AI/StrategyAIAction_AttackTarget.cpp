@@ -8,6 +8,7 @@
 #include "Navigation/PathFollowingComponent.h"
 #include "Engine/HitResult.h"
 
+#include "Pawns/StrategyChar.h"
 
 #include "AI/StrategyAIController.h"
 #include "VisualLogger/VisualLogger.h"

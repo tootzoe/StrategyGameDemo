@@ -3,12 +3,16 @@
 
 #include "AI/StrategyAIController.h"
 
-
+#include "StrategyGameState.h"
+#include "Pawns/StrategyChar.h"
+#include "StrategyGameMode.h"
 #include "AI/StrategyAIAction.h"
 #include "AI/StrategyAISensingComponent.h"
 #include "AI/StrategyAIAction_AttackTarget.h"
 #include "AI/StrategyAIAction_MoveToBrewery.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Navigation/CrowdFollowingComponent.h"
+#include "AI/StrategyAIPerceptionComponent.h"
 
 #include "VisualLogger/VisualLogger.h"
 
@@ -24,7 +28,10 @@ AStrategyAIController::AStrategyAIController(const FObjectInitializer& ObjectIni
 	: Super(ObjectInitializer)
 	, bLogicEnabled(true)
 {
-	SensingComponent = CreateDefaultSubobject<UStrategyAISensingComponent>(TEXT("SensingComp"));
+    //SensingComponent = CreateDefaultSubobject<UStrategyAISensingComponent>(TEXT("SensingComp"));
+    TootPercentionComponent = CreateDefaultSubobject<UStrategyAIPerceptionComponent>(TEXT("PerceptionComp"));
+    PerceptionComponent = Cast<UAIPerceptionComponent>(TootPercentionComponent) ;
+
 
 	// add default action for most units
 	AllowedActions.Add(UStrategyAIAction_AttackTarget::StaticClass());
@@ -92,7 +99,7 @@ void AStrategyAIController::OnMoveCompleted(FAIRequestID RequestID, EPathFollowi
 {
    // tootzoe
    // if (CurrentAction != NULL && Result != EPathFollowingResult::Skipped)
-        if (CurrentAction != NULL && Result != EPathFollowingResult::Aborted)
+        if (CurrentAction != NULL && Result !=  EPathFollowingResult::Type::Aborted  )
     {
         OnMoveCompletedDelegate.ExecuteIfBound();
     }
@@ -171,9 +178,9 @@ void AStrategyAIController::SelectTarget()
 	AActor* BestUnit = NULL;
 	float BestUnitScore = 10000;
 
-	for (int32 Idx = 0; Idx < SensingComponent->KnownTargets.Num(); Idx++)
+    for (int32 Idx = 0; Idx < TootPercentionComponent->KnownTargets.Num(); Idx++)
 	{
-		AActor* const TestTarget = SensingComponent->KnownTargets[Idx].Get();
+        AActor* const TestTarget = TootPercentionComponent->KnownTargets[Idx].Get();
 		if (TestTarget == NULL || !IsTargetValid(TestTarget) )
 		{
 			continue;

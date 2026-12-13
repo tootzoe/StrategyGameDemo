@@ -1,7 +1,7 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
 #pragma once
-
+#if 0
 #include "Perception/PawnSensingComponent.h"
 #include "StrategyAISensingComponent.generated.h"
 
@@ -40,3 +40,4 @@ protected:
 	UPROPERTY(config)
 	float SightDistance;
 };
+#endif

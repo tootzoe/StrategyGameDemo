@@ -2,8 +2,8 @@
 
 #pragma once
 
+#include "CoreMinimal.h"
 #include "GameFramework/SpectatorPawn.h"
-
 
 #include "StrategyTypes.h"
 #include "StrategySpectatorPawn.generated.h"

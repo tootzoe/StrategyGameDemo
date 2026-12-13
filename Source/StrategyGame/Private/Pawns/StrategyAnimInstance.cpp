@@ -3,7 +3,7 @@
 
 
 #include "Pawns/StrategyAnimInstance.h"
-//#include "StrategyGame.h"
+ #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAnimInstance)
 
 
 UStrategyAnimInstance::UStrategyAnimInstance(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)

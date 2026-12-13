@@ -1,13 +1,14 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
 #include "Pawns/StrategySpectatorPawn.h"
-//#include "StrategyGame.h"
 
 #include "Components/SphereComponent.h"
 
-
 #include "Pawns/StrategyCameraComponent.h"
 #include "Pawns/StrategySpectatorPawnMovement.h"
+
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategySpectatorPawn)
 
 AStrategySpectatorPawn::AStrategySpectatorPawn(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UStrategySpectatorPawnMovement>(Super::MovementComponentName))

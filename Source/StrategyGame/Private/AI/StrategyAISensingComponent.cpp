@@ -1,7 +1,7 @@
 // Copyright 1998-2015 Epic Games, Inc. All Rights Reserved.
 
 
-
+#if 0
 
 #include "AI/StrategyAISensingComponent.h"
 
@@ -72,3 +72,4 @@ void UStrategyAISensingComponent::UpdateAISensing()
 		}
 	}
 }
+#endif

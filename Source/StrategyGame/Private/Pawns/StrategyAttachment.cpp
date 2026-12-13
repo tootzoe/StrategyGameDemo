@@ -3,8 +3,8 @@
 
 
 #include "Pawns/StrategyAttachment.h"
-//#include "StrategyGame.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAttachment)
 
 UStrategyAttachment::UStrategyAttachment(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
 {

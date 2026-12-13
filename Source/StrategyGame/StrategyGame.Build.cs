@@ -12,7 +12,7 @@ public class StrategyGame : ModuleRules
 				"CoreUObject",
 				"Engine",
 				"InputCore",
-                "AIModule",
+			       "AIModule",
 				"GameplayTasks",
 			}
 		);

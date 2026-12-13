@@ -53,6 +53,8 @@ public:
 	void OnSwipeTwoPointsUpdate(const FVector2D& ScreenPosition1, const FVector2D& ScreenPosition2, float DownTime);
 	void OnPinchStarted(const FVector2D& AnchorPosition1, const FVector2D& AnchorPosition2, float DownTime);
 	void OnPinchUpdate(const FVector2D& ScreenPosition1, const FVector2D& ScreenPosition2, float DownTime);
+    // APlayerController interface
+  //  virtual bool InputTouch(const FTouchId TouchId, const ETouchType::Type Type, const FVector2D &TouchLocation, const float Force, const uint64 Timestamp) override;
 
 	/** Toggles the ingame menu display. */
 	void OnToggleInGameMenu();
@@ -83,7 +85,7 @@ protected:
 
 	/** Custom input handler. */
 	UPROPERTY()
-	class UStrategyInput* InputHandler;
+    TObjectPtr< class UStrategyInput > InputHandler;
 
 	/** 
 	 * Change current selection (on toggle on the same). 
@@ -118,4 +120,5 @@ private:
 	
 	/** Helper to return camera component via spectator pawn. */
 	UStrategyCameraComponent* GetCameraComponent() const;
-};
+
+ };

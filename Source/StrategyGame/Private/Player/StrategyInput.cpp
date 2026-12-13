@@ -70,8 +70,6 @@ void UStrategyInput::UpdateGameKeys(float DeltaTime)
 	uint32 CurrentTouchState = 0;
     TArrayView<const UE::FTouchState> CurrTouchState = MyController->PlayerInput->GetTouchStates();
 	 
-	 
-
     for (int32 i = 0;  i < CurrTouchState.Num(); i++)
     {
        if ( CurrTouchState[i] .Pressure != 0)
@@ -80,13 +78,9 @@ void UStrategyInput::UpdateGameKeys(float DeltaTime)
 		}
 	}
 
-	// detection
-     FVector2D LocalPosition1 = FVector2d::ZeroVector ;//  FVector2D(MyController->PlayerInput->Touches[0]);
-     FVector2D LocalPosition2 = FVector2d::ZeroVector ;//  FVector2D(MyController->PlayerInput->Touches[1]);
-    if(CurrTouchState.Num() > 0)
-      LocalPosition1 = FVector2D(CurrTouchState[0].ViewportRelativeLocation.X, CurrTouchState[0].ViewportRelativeLocation.Y);
-     if(CurrTouchState.Num() > 1)
-      LocalPosition2 = FVector2D(CurrTouchState[1].ViewportRelativeLocation.X, CurrTouchState[1].ViewportRelativeLocation.Y);
+    // detection
+     FVector2D LocalPosition1 = FVector2D(CurrTouchState[0].ViewportRelativeLocation.X, CurrTouchState[0].ViewportRelativeLocation.Y);
+    FVector2D  LocalPosition2 = FVector2D(CurrTouchState[1].ViewportRelativeLocation.X, CurrTouchState[1].ViewportRelativeLocation.Y);
 
 	DetectOnePointActions(CurrentTouchState & 1, PrevTouchState & 1, DeltaTime, LocalPosition1, TouchAnchors[0], Touch0DownTime);
 	DetectTwoPointsActions((CurrentTouchState & 1) && (CurrentTouchState & 2), (PrevTouchState & 1) && (PrevTouchState & 2),

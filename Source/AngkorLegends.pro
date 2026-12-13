@@ -94,6 +94,7 @@ StrategyGame/Private/UI/Widgets/SStrategyButtonWidget.h \
 StrategyGame/Private/UI/Widgets/SStrategyMiniMapWidget.h \
 StrategyGame/Private/UI/Widgets/SStrategySlateHUDWidget.h \
 StrategyGame/Private/UI/Widgets/SStrategyTitle.h \
+	StrategyGame/Public/AI/StrategyAIPerceptionComponent.h \
 StrategyGame/Public/StrategyGame.h \
 StrategyGame/Public/StrategyGameBlueprintLibrary.h \
 StrategyGame/Public/StrategyGameMode.h \
@@ -171,6 +172,7 @@ StrategyGame/Private/UI/Widgets/SStrategyButtonWidget.cpp \
 StrategyGame/Private/UI/Widgets/SStrategyMiniMapWidget.cpp \
 StrategyGame/Private/UI/Widgets/SStrategySlateHUDWidget.cpp \
 StrategyGame/Private/UI/Widgets/SStrategyTitle.cpp \
+	StrategyGame/Private/AI/StrategyAIPerceptionComponent.cpp \
 StrategyGameLoadingScreen/Private/StrategyGameLoadingScreen.cpp
 
 DISTFILES += \
