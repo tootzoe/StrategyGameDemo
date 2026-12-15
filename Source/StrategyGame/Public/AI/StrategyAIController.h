@@ -3,6 +3,13 @@
 
 #include "AIController.h"
 #include "Interfaces/StrategyTeamInterface.h"
+
+
+#include "Perception/AIPerceptionComponent.h"
+#include "Perception/AISenseConfig_Sight.h"
+#include "Perception/AIPerceptionTypes.h"
+
+
 #include "StrategyAIController.generated.h"
 
 
@@ -24,7 +31,6 @@ DECLARE_DELEGATE(FOnMovementEvent);
 class APawn;
 class AActor;
 class UStrategyAIAction;
-class UStrategyAISensingComponent;
 class UStrategyAIPerceptionComponent;
 
 UCLASS()
@@ -34,11 +40,9 @@ class AStrategyAIController : public AAIController, public IStrategyTeamInterfac
 
 private:
 	/** Component used to detect and respond to sight and sound events. */
-    //UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Components, meta = (AllowPrivateAccess = "true"))
-    //class UStrategyAISensingComponent* SensingComponent;
 
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Components, meta = (AllowPrivateAccess = "true"))
-    TObjectPtr<UStrategyAIPerceptionComponent> TootPercentionComponent;
+      UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Components, meta = (AllowPrivateAccess = "true"))
+      TObjectPtr<UStrategyAIPerceptionComponent> TootPercentionComponent;
 
 public:
 
@@ -64,7 +68,7 @@ public:
 
 public:
 	// Begin AActor Interface
-	virtual void Tick(float DeltaTime) override;
+    virtual void Tick(float DeltaTime) override;
 
 #if ENABLE_VISUAL_LOG
 	/** Display additional data in visual logger */
@@ -149,8 +153,4 @@ protected:
 	/** master switch state */
 	uint8 bLogicEnabled : 1;
 
-public:
-	/** Returns SensingComponent subobject **/
-    //FORCEINLINE UStrategyAISensingComponent* GetSensingComponent() const { return SensingComponent; }
-   // FORCEINLINE UStrategyAIPerceptionComponent* GetPerceptionComponent() const { return PercentionComponent; }
 };

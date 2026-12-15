@@ -9,6 +9,7 @@
 
 #include "AI/StrategyAIController.h"
 #include "Pawns/StrategyAttachment.h"
+#include "AI/StrategyAIPerceptionComponent.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyChar)
 
@@ -43,6 +44,9 @@ void AStrategyChar::PostInitializeComponents()
 	// initialization
 	UpdatePawnData();
 	UpdateHealth();
+
+
+
 }
 
 bool AStrategyChar::CanBeBaseForCharacter(APawn* Pawn) const

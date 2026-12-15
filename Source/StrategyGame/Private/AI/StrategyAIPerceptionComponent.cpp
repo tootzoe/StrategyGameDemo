@@ -21,7 +21,6 @@
 //------------------------------------------------------------------------
 
 
-
 #include "AI/StrategyAIPerceptionComponent.h"
 
 #include "Perception/AISenseConfig_Sight.h"
@@ -36,20 +35,30 @@
 UStrategyAIPerceptionComponent::UStrategyAIPerceptionComponent(const FObjectInitializer& ObjectInitializer)
 : Super(ObjectInitializer)
 {
+
     AISightConf = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("SenseConf_Sight"));
     if(IsValid(AISightConf)){
-        AISightConf->SightRadius = 1500.f;
-        AISightConf->LoseSightRadius = 2000.f;
-        AISightConf->PeripheralVisionAngleDegrees = 60.f;
+
+
+        AISightConf->SightRadius = 2200.f;
+        AISightConf->LoseSightRadius = 2400.f;
+        AISightConf->PeripheralVisionAngleDegrees = 180.f;
+
         AISightConf->SetMaxAge(5.f);
 
         AISightConf->DetectionByAffiliation .bDetectEnemies = true ;
         AISightConf->DetectionByAffiliation.bDetectNeutrals = true;
-        AISightConf->DetectionByAffiliation.bDetectFriendlies = true;
+        AISightConf->DetectionByAffiliation.bDetectFriendlies = false;
+
 
         ConfigureSense(*AISightConf);
         SetDominantSense(AISightConf->GetSenseImplementation());
+
+         OnTargetPerceptionUpdated.  AddDynamic(this, &UStrategyAIPerceptionComponent::ActorPerceptionUpdatedHandler );
+
     }
+
+
 }
 
 
@@ -57,18 +66,17 @@ void UStrategyAIPerceptionComponent::InitializeComponent()
 {
     Super::InitializeComponent();
 
-    OnTargetPerceptionUpdated.  AddDynamic(this, &UStrategyAIPerceptionComponent::ActorPerceptionUpdatedHandler );
 
 }
 
-void UStrategyAIPerceptionComponent::ActorPerceptionUpdatedHandler(AActor *NewActor, FAIStimulus Stimulus)
+void UStrategyAIPerceptionComponent::ActorPerceptionUpdatedHandler(AActor *Actor, FAIStimulus Stimulus)
 {
     const AActor* const Owner = GetOwner();
     if(!IsValid(Owner) || (Owner->GetWorld() == nullptr)){
             return;
     }
 
-    AStrategyChar* tmpCharacter = Cast<AStrategyChar>(NewActor);
+    AStrategyChar* tmpCharacter = Cast<AStrategyChar>(Actor);
 
     if( Stimulus.WasSuccessfullySensed() && tmpCharacter != nullptr && ShouldCheckVisibilityOf(tmpCharacter) ){
 
@@ -91,3 +99,5 @@ bool UStrategyAIPerceptionComponent::ShouldCheckVisibilityOf(APawn *Pawn) const
     AStrategyChar* const TestChar = Cast<AStrategyChar>(Pawn);
     return   TestChar != nullptr && !TestChar->IsHidden() && TestChar->GetHealth() > 0 && AStrategyGameMode::OnEnemyTeam(Pawn, GetOwner());
 }
+
+

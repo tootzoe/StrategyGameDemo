@@ -141,10 +141,9 @@ bool UStrategyGameBlueprintLibrary::RemoveMinion(AStrategyChar* InMinionChar)
 	{
 		return InMinionChar->Destroy();
 	} 
-	else
-	{
-		return false;
-	}
+
+    return false;
+
 }
 
 void UStrategyGameBlueprintLibrary::ShowTitle(UObject* WorldContextObject, FString LocKey)

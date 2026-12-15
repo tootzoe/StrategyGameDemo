@@ -13,7 +13,6 @@
 
 #include "Engine/Console.h"
 
-//#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategySlateHUDWidget)
 
 
 void SStrategySlateHUDWidget::Construct(const FArguments& InArgs)

@@ -7,14 +7,16 @@
 #include "Pawns/StrategyChar.h"
 #include "StrategyGameMode.h"
 #include "AI/StrategyAIAction.h"
-#include "AI/StrategyAISensingComponent.h"
+
 #include "AI/StrategyAIAction_AttackTarget.h"
 #include "AI/StrategyAIAction_MoveToBrewery.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Navigation/CrowdFollowingComponent.h"
 #include "AI/StrategyAIPerceptionComponent.h"
+#include "Perception/AISenseConfig_Sight.h"
 
 #include "VisualLogger/VisualLogger.h"
+
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyAIController)
 
@@ -28,10 +30,30 @@ AStrategyAIController::AStrategyAIController(const FObjectInitializer& ObjectIni
 	: Super(ObjectInitializer)
 	, bLogicEnabled(true)
 {
-    //SensingComponent = CreateDefaultSubobject<UStrategyAISensingComponent>(TEXT("SensingComp"));
-    TootPercentionComponent = CreateDefaultSubobject<UStrategyAIPerceptionComponent>(TEXT("PerceptionComp"));
-    PerceptionComponent = Cast<UAIPerceptionComponent>(TootPercentionComponent) ;
 
+       TootPercentionComponent = CreateDefaultSubobject<UStrategyAIPerceptionComponent>(TEXT("PerceptionComp"));
+       //PerceptionComponent =  Cast <UAIPerceptionComponent>(TootPercentionComponent); //tootzoe, seems can comment out
+
+#if 0
+      PerceptionComponent =  CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("TootPerceptionComp"));
+
+      TootSightConf = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("TootSightConf"));
+        TootSightConf->SightRadius = 2200.f;
+        TootSightConf->LoseSightRadius = 2400.f;
+        TootSightConf->PeripheralVisionAngleDegrees = 180.f;
+
+        TootSightConf->SetMaxAge(5.f);
+
+        TootSightConf->DetectionByAffiliation .bDetectEnemies = true ;
+        TootSightConf->DetectionByAffiliation.bDetectNeutrals = true;
+        TootSightConf->DetectionByAffiliation.bDetectFriendlies = true;
+
+        PerceptionComponent->ConfigureSense(*TootSightConf);
+        PerceptionComponent->SetDominantSense(TootSightConf->GetSenseImplementation());
+
+         PerceptionComponent->OnTargetPerceptionUpdated .  AddDynamic(this, &AStrategyAIController::ActorPerceptionUpdatedHandler );
+
+#endif
 
 	// add default action for most units
 	AllowedActions.Add(UStrategyAIAction_AttackTarget::StaticClass());
@@ -63,8 +85,14 @@ struct FPlayerData* AStrategyAIController::GetTeamData() const
         MyChar->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
     }
 
+
+
     SetActorTickEnabled(true);
     EnableLogic(true);
+
+       UAIPerceptionSystem::RegisterPerceptionStimuliSource(this ,
+                     TootPercentionComponent->GetAISightConf()->GetSenseImplementation()  ,  inPawn);
+
   }
 
   void AStrategyAIController::OnUnPossess()
@@ -238,7 +266,7 @@ void AStrategyAIController::SelectTarget()
 		}
 	}
 
-	UE_VLOG(this, LogStrategyAI, Log, TEXT("Selected target: %s"), CurrentTarget != NULL ? *CurrentTarget->GetName() : TEXT("NONE") ); 
+    //UE_VLOG(this, LogStrategyAI, Log, TEXT("Selected target: %s"), CurrentTarget != NULL ? *CurrentTarget->GetName() : TEXT("NONE") );
 }
 
 void AStrategyAIController::ClaimAsTarget(TWeakObjectPtr<AStrategyAIController> InController)
@@ -276,6 +304,11 @@ int32 AStrategyAIController::GetNumberOfAttackers() const
 {
 	return ClaimedBy.Num();
 }
+
+// void AStrategyAIController::ActorPerceptionUpdatedHandler(AActor *NewActor, FAIStimulus Stimulus)
+// {
+//     UE_LOGF(LogTemp, Warning, UTF8TEXT("tootzoe msg....%hs") , __func__);
+// }
 
 void AStrategyAIController::Tick(float DeltaTime)
 {

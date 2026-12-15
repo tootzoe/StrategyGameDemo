@@ -12,10 +12,24 @@ UStrategyAnimInstance::UStrategyAnimInstance(const FObjectInitializer& ObjectIni
 
 void UStrategyAnimInstance::AnimNotify_Melee(UAnimNotify* Notify)
 {
+UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);
 	// notify the pawn of the impact
 	AStrategyChar* const MyChar = Cast<AStrategyChar>(TryGetPawnOwner());
 	if (MyChar)
 	{
 		MyChar->OnMeleeImpactNotify();
 	}
+}
+
+void UStrategyAnimInstance::AnimNotify_TootTest(UAnimNotify *Notify)
+{
+    UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);
+
+
+    AStrategyChar* const MyChar = Cast<AStrategyChar>(TryGetPawnOwner());
+    if (MyChar)
+    {
+        MyChar->OnMeleeImpactNotify();
+    }
+
 }

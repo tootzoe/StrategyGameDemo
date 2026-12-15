@@ -44,6 +44,12 @@ bool UStrategyAISensingComponent::CanSenseAnything() const
 
 void UStrategyAISensingComponent::UpdateAISensing()
 {
+
+    UE_LOGF(LogTemp, Warning, UTF8TEXT("tootzoe msg....%hs") , __func__);
+
+
+
+
 	const AActor* const Owner = GetOwner();
 	if (!IsValid(Owner) || (Owner->GetWorld() == NULL))
 	{
@@ -58,6 +64,9 @@ void UStrategyAISensingComponent::UpdateAISensing()
         {
             if (CouldSeePawn(TestChar, true))
             {
+              UE_LOGF(LogTemp, Warning, UTF8TEXT("tootzoe add target......%hs") , __func__);
+
+
                 KnownTargets.AddUnique(TestChar);
             }
         }

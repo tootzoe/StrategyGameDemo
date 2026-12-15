@@ -61,6 +61,8 @@ AStrategyHUD::AStrategyHUD(const FObjectInitializer& ObjectInitializer) :
  */
 void AStrategyHUD::DrawHUD()
 {
+
+
 	if (bBlackScreenActive)
 	{
 		FCanvasTileItem TileItem( FVector2D( 0.0f, 0.0f ), FVector2D( Canvas->ClipX,Canvas->ClipY ), FLinearColor( 0.0f, 0.0f, 0.0f, 1.0f ) );
@@ -100,12 +102,9 @@ void AStrategyHUD::DrawHUD()
 		}
 
 		if (SelectedActor.IsValid())
-		{
-            FVector2f tmpV2f =  (MyHUDMenuWidget->ActionButtonsWidget->GetDesiredSize()) / 2.0f;
-            FVector2D tmpV2D;
-            tmpV2D.X = FMath::TruncToInt32( tmpV2f.X);
-            tmpV2D.Y = FMath::TruncToInt32( tmpV2f.Y);
-            ActionGridPos = FVector2D(Canvas->Project(SelectedActor->GetActorLocation())) / UIScale - tmpV2D   ;
+        {
+            ActionGridPos = FVector2D(Canvas->Project(SelectedActor->GetActorLocation())) / UIScale
+            - FVector2D((MyHUDMenuWidget->ActionButtonsWidget->GetDesiredSize()) / 2.0f)   ;
 		}
 	}
 }

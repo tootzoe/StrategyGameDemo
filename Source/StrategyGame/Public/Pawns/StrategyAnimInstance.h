@@ -16,4 +16,9 @@ class UStrategyAnimInstance : public UAnimInstance
 	 */
 	UFUNCTION()
 	void AnimNotify_Melee(UAnimNotify* Notify);
+
+UFUNCTION()
+void AnimNotify_TootTest(UAnimNotify* Notify);
+
+
 };

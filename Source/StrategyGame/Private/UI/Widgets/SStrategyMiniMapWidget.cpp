@@ -3,10 +3,6 @@
 #include "SStrategyMiniMapWidget.h"
 
 
-//#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyMiniMapWidget)
-
-
-
 void SStrategyMiniMapWidget::Construct(const FArguments& InArgs)
 {
 	ChildSlot

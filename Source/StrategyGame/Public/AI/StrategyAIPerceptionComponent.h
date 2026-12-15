@@ -46,7 +46,7 @@ public:
 
      virtual void InitializeComponent() override;
 
-
+     TObjectPtr< class UAISenseConfig_Sight > GetAISightConf()const { return AISightConf;}
 
      protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="TootAI")
@@ -58,9 +58,11 @@ public:
         float SightDistance;
 
     private:
+        UFUNCTION()
         void ActorPerceptionUpdatedHandler(AActor*  NewActor, FAIStimulus  Stimulus);
+
+
         bool  ShouldCheckVisibilityOf(APawn *Pawn) const;
 
 };
-
 
