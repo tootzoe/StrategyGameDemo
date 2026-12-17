@@ -61,7 +61,7 @@ INCLUDEPATH += StrategyGameLoadingScreen/Public
 DEFINES += "WITH_EDITORONLY_DATA=1"
 
 ## this project only
-DEFINES += PLATFORM_ANDROID PLATFORM_DESKTOP
+DEFINES += PLATFORM_ANDROID PLATFORM_IOS PLATFORM_DESKTOP
 ##
 
 # we should follow UE project struct to include files, start from prj.Build.cs folder
@@ -94,7 +94,6 @@ StrategyGame/Private/UI/Widgets/SStrategyButtonWidget.h \
 StrategyGame/Private/UI/Widgets/SStrategyMiniMapWidget.h \
 StrategyGame/Private/UI/Widgets/SStrategySlateHUDWidget.h \
 StrategyGame/Private/UI/Widgets/SStrategyTitle.h \
-	StrategyGame/Public/AI/StrategyAIPerceptionComponent.h \
 StrategyGame/Public/StrategyGame.h \
 StrategyGame/Public/StrategyGameBlueprintLibrary.h \
 StrategyGame/Public/StrategyGameMode.h \
@@ -109,6 +108,7 @@ StrategyGame/Public/AI/StrategyAIAction_AttackTarget.h \
 StrategyGame/Public/AI/StrategyAIAction_MoveToBrewery.h \
 StrategyGame/Public/AI/StrategyAIController.h \
 StrategyGame/Public/AI/StrategyAIDirector.h \
+StrategyGame/Public/AI/StrategyAIPerceptionComponent.h \
 StrategyGame/Public/AI/StrategyAISensingComponent.h \
 StrategyGame/Public/Buildings/StrategyBuilding.h \
 StrategyGame/Public/Buildings/StrategyBuilding_Brewery.h \
@@ -145,6 +145,7 @@ StrategyGame/Private/AI/StrategyAIAction_AttackTarget.cpp \
 StrategyGame/Private/AI/StrategyAIAction_MoveToBrewery.cpp \
 StrategyGame/Private/AI/StrategyAIController.cpp \
 StrategyGame/Private/AI/StrategyAIDirector.cpp \
+StrategyGame/Private/AI/StrategyAIPerceptionComponent.cpp \
 StrategyGame/Private/AI/StrategyAISensingComponent.cpp \
 StrategyGame/Private/Buildings/StrategyBuilding.cpp \
 StrategyGame/Private/Buildings/StrategyBuilding_Brewery.cpp \
@@ -172,7 +173,6 @@ StrategyGame/Private/UI/Widgets/SStrategyButtonWidget.cpp \
 StrategyGame/Private/UI/Widgets/SStrategyMiniMapWidget.cpp \
 StrategyGame/Private/UI/Widgets/SStrategySlateHUDWidget.cpp \
 StrategyGame/Private/UI/Widgets/SStrategyTitle.cpp \
-	StrategyGame/Private/AI/StrategyAIPerceptionComponent.cpp \
 StrategyGameLoadingScreen/Private/StrategyGameLoadingScreen.cpp
 
 DISTFILES += \
@@ -186,5 +186,6 @@ StrategyGameLoadingScreen/StrategyGameLoadingScreen.Build.cs \
 ../Config/DefaultEngine.ini \
 ../Config/DefaultGame.ini \
 ../Config/DefaultInput.ini \
-../Config/Android/AndroidEngine.ini
+../Config/Android/AndroidEngine.ini \
+../Content/Python/MultipleLightsIntensity.py
 

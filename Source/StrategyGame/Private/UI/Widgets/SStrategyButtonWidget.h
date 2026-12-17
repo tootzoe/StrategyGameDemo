@@ -81,7 +81,8 @@ public:
 	bool IsAnimating() const;
 
 	/** brush resource that represents a button */
-	TSharedPtr<FSlateDynamicImageBrush> ButtonImage;
+    //TSharedPtr<FSlateDynamicImageBrush> ButtonImage;
+    TSharedPtr<class FDeferredCleanupSlateBrush> ButtonImage;
 	TSharedPtr<TArray<uint8>> AlphaMap;
 
 protected:

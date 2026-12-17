@@ -71,10 +71,6 @@ void AStrategyMenuHUD::Quit()
 
 void AStrategyMenuHUD::ExecuteSelectMapAction(int32 index)
 {
-
-      UE_LOGF(LogTemp, Warning, UTF8TEXT("Toot said okokokok....%hs") , __func__);
-
-
 	switch (index)
 	{
 		case EMenuAction::GoBack:

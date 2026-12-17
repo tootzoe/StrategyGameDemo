@@ -228,6 +228,7 @@ INCLUDEPATH += $$UESRCROOT/Runtime/RadAudioCodec/Module/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/RawMesh/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/RenderCore/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/Renderer/Public
+INCLUDEPATH += $$UESRCROOT/Runtime/RenderScene/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/RewindDebuggerRuntimeInterface/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/RHI/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/RHICore/Public

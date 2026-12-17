@@ -6,6 +6,8 @@
 
 #include "StrategyHelpers.h"
 
+#include "Slate/DeferredCleanupSlateBrush.h"
+
 #include "Engine/Texture2DDynamic.h"
 
 //#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyButtonWidget)
@@ -140,9 +142,9 @@ FSlateFontInfo SStrategyButtonWidget::GetTextFont() const
 
 const FSlateBrush*  SStrategyButtonWidget::GetButtonImage() const
 {
-	if (ButtonImage.IsValid())
-	{
-		return ButtonImage.Get();
+    if (ButtonImage.IsValid())
+    {
+        return ButtonImage->GetSlateBrush();
 	} 
 	else 
 	{
@@ -153,22 +155,20 @@ const FSlateBrush*  SStrategyButtonWidget::GetButtonImage() const
 void SStrategyButtonWidget::SetImage(UTexture2D* Texture)
 {
 	if (Texture != NULL)
-	{
-
-
-    FTexture2DDynamicCreateInfo Texture2DDynamicCreateInfo;
-    Texture2DDynamicCreateInfo.Filter = Texture->Filter;
-    Texture2DDynamicCreateInfo.Format = Texture->GetPixelFormat();
-    Texture2DDynamicCreateInfo.bIsResolveTarget = false;
-    Texture2DDynamicCreateInfo.bSRGB = Texture->SRGB;
-   UTexture2DDynamic*  DynamicTexture = UTexture2DDynamic::Create(Texture->GetSizeX(),
-                                                                    Texture->GetSizeY(),
-                                                                     Texture2DDynamicCreateInfo);
-    DynamicTexture->SetResource(Texture->GetResource());
-    DynamicTexture->SetFlags(Texture->GetFlags());
-    DynamicTexture->SetLinker(Texture->GetLinker(), Texture->GetLinkerIndex(), true);
-    DynamicTexture->SetExternalPackage(Texture->GetExternalPackage());
-    DynamicTexture->SetLightingGuid();
+    {
+   //  FTexture2DDynamicCreateInfo Texture2DDynamicCreateInfo;
+   //  Texture2DDynamicCreateInfo.Filter = Texture->Filter;
+   //  Texture2DDynamicCreateInfo.Format = Texture->GetPixelFormat();
+   //  Texture2DDynamicCreateInfo.bIsResolveTarget = false;
+   //  Texture2DDynamicCreateInfo.bSRGB = Texture->SRGB;
+   // UTexture2DDynamic*  DynamicTexture = UTexture2DDynamic::Create(Texture->GetSizeX(),
+   //                                                                  Texture->GetSizeY(),
+   //                                                                   Texture2DDynamicCreateInfo);
+   //  DynamicTexture->SetResource(Texture->GetResource());
+   //  DynamicTexture->SetFlags(Texture->GetFlags());
+   //  DynamicTexture->SetLinker(Texture->GetLinker(), Texture->GetLinkerIndex(), true);
+   //  DynamicTexture->SetExternalPackage(Texture->GetExternalPackage());
+   //  DynamicTexture->SetLightingGuid();
 
 
 // turn back to UTexture2D
@@ -180,12 +180,9 @@ void SStrategyButtonWidget::SetImage(UTexture2D* Texture)
     // NewTexture->SetLightingGuid();
     // // NewTexture should be equal or similar to Texture
 
+        ButtonImage.Reset();
+        ButtonImage = FDeferredCleanupSlateBrush::CreateBrush(Texture,FVector2f(Texture->GetSizeX(),Texture->GetSizeY() ));
 
-		ButtonImage.Reset();
-        ButtonImage = TSharedPtr<FSlateDynamicImageBrush>(new FSlateDynamicImageBrush(
-           DynamicTexture  /*Texture*/ ,
-            FVector2f(Texture->GetSizeX(),Texture->GetSizeY()),
-            Texture->GetFName()));
 		AlphaMap.Reset();
 		AlphaMap = FStrategyHelpers::CreateAlphaMapFromTexture(Texture);
 	}

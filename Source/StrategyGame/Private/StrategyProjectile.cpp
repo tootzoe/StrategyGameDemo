@@ -30,6 +30,7 @@ AStrategyProjectile::AStrategyProjectile(const FObjectInitializer& ObjectInitial
 	CollisionComp->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
     //CollisionComp->bCanEverAffectNavigation = false;  // tootzoe
 
+
 	RootComponent = CollisionComp;
 
     MovementComp = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
@@ -51,7 +52,7 @@ void AStrategyProjectile::InitProjectile(const FVector& Direction, uint8 InTeamN
 	bInitialized = true;
 }
 
-void AStrategyProjectile::NotifyActorBeginOverlap(class AActor* OtherActor)
+void AStrategyProjectile::NotifyActorBeginOverlap(  AActor* OtherActor)
 {
 	Super::NotifyActorBeginOverlap(OtherActor);
 
@@ -66,12 +67,12 @@ void AStrategyProjectile::NotifyActorBeginOverlap(class AActor* OtherActor)
 	}
 	HitActors.AddUnique(OtherActor);
 
-	const AStrategyChar* HitChar = Cast<AStrategyChar>(OtherActor);
+      AStrategyChar* HitChar = Cast<AStrategyChar>(OtherActor);
 	if (HitChar && HitChar->GetTeamNum() > EStrategyTeam::Unknown && HitChar->GetTeamNum() != GetTeamNum())
 	{
         FHitResult PawnHit ;
 
-       // PawnHit.HitObjectHandle.   .SetCachedActor(    HitChar);  //tootzoe
+        PawnHit.HitObjectHandle .SetCachedActor(    HitChar);
 		PawnHit.Component = HitChar->GetCapsuleComponent();
 		PawnHit.bBlockingHit = true;
 		PawnHit.Location = PawnHit.ImpactPoint = GetActorLocation();
@@ -128,7 +129,6 @@ void AStrategyProjectile::PostLoad()
     {
         RootComponent->SetRelativeRotation  (FRotator::ZeroRotator) ;
         RootComponent->SetRelativeLocation  ( FVector::ZeroVector);
-
 
 	}
 }
