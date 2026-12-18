@@ -13,6 +13,7 @@
 
 class AStrategySpectatorPawn;
 class UStrategyCameraComponent;
+class UInputAction;
 	
 UCLASS()
 class AStrategyPlayerController : public APlayerController, public IStrategyTeamInterface
@@ -24,13 +25,6 @@ public:
 	/** fixed rotation */
 	virtual void UpdateRotation(float DeltaTime) override;
 
-protected:
-	/** update input detection */
-	virtual void ProcessPlayerInput(const float DeltaTime, const bool bGamePaused) override;
-	virtual void SetupInputComponent() override;
-	// End PlayerController interface
-
-public:
 
 	// Begin StrategyTeamInterface interface
 	virtual uint8 GetTeamNum() const override;
@@ -68,7 +62,17 @@ public:
 	/** Handler for mouse release over minimap. */
 	void MouseReleasedOverMinimap();
 
+    UPROPERTY()
+    TObjectPtr<class UInputMappingContext> TootInputMappingCtx;
+
+    UPROPERTY()
+    class UInputAction* ActLMBClicked ;
+
 protected:
+    /** update input detection */
+    virtual void ProcessPlayerInput(const float DeltaTime, const bool bGamePaused) override;
+    virtual void SetupInputComponent() override;
+    // End PlayerController interface
 	/** if set, input and camera updates will be ignored */
 	uint8 bIgnoreInput : 1;
 
@@ -113,6 +117,11 @@ protected:
     // tootzoe
       virtual void GetAudioListenerPosition(FVector& Location, FVector& FrontDir, FVector& RightDir) const override;
      // virtual void GetAudioListenerPosition(FVector& OutLocation, FVector& OutFrontDir, FVector& OutRightDir) const;
+
+
+private:
+    void ActLMBClicked_Handler(const struct FInputActionValue& ActionValue);
+
 
 private:
 	/** Helper to return cast version of Spectator pawn. */		

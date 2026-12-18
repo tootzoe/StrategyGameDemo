@@ -10,6 +10,8 @@
 #include "StrategyHelpers.h"
 #include "Pawns/StrategySpectatorPawnMovement.h"
 #include "Player/StrategyInput.h"
+#include "Engine/LocalPlayer.h"
+#include "Slate/SceneViewport.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyCameraComponent)
 
@@ -60,7 +62,7 @@ void UStrategyCameraComponent::UpdateCameraMovement( const APlayerController* In
 			return;
 		}
 
-        FViewport* Viewport =  reinterpret_cast<FViewport* >(   LocalPlayer->ViewportClient->Viewport);
+        const FSceneViewport* const Viewport =   LocalPlayer->ViewportClient->GetGameViewport()  ;
 		const float ScrollSpeed = 60.0f;
 		const FIntPoint ViewportSize = Viewport->GetSizeXY();
 		const uint32 ViewLeft = FMath::TruncToInt(LocalPlayer->Origin.X * ViewportSize.X);

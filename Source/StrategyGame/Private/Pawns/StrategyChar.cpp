@@ -250,7 +250,8 @@ void AStrategyChar::SetWeaponAttachment(UStrategyAttachment* Weapon)
 		if (WeaponSlot )
 		{
 			WeaponSlot->RegisterComponent();
-            WeaponSlot->SetupAttachment( GetMesh(), WeaponSlot->AttachPoint);
+            WeaponSlot->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetIncludingScale ,   WeaponSlot->AttachPoint);
+           // WeaponSlot->SetupAttachment( GetMesh(), WeaponSlot->AttachPoint);
 			UpdatePawnData();
 			UpdateHealth();
 		}

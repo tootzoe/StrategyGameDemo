@@ -12,8 +12,39 @@
 #include "Interfaces/StrategySelectionInterface.h"
 #include "Interfaces/StrategyInputInterface.h"
 #include "UI/StrategyHUD.h"
+#include "Engine/LocalPlayer.h"
+#include "Slate/SceneViewport.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "InputModifiers.h"
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
+#include "Engine/GameViewportClient.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyPlayerController)
+
+/** Map key to action for mapping context with optional modifiers. */
+static void MapKey(UInputMappingContext* InputMappingContext, UInputAction* InputAction, FKey Key,
+    bool bNegate = false,
+    bool bSwizzle = false, EInputAxisSwizzle SwizzleOrder = EInputAxisSwizzle::YXZ)
+{
+    FEnhancedActionKeyMapping& Mapping = InputMappingContext->MapKey(InputAction, Key);
+    UObject* Outer = InputMappingContext->GetOuter();
+
+    if (bNegate)
+    {
+        UInputModifierNegate* Negate = NewObject<UInputModifierNegate>(Outer);
+        Mapping.Modifiers.Add(Negate);
+    }
+
+    if (bSwizzle)
+    {
+        UInputModifierSwizzleAxis* Swizzle = NewObject<UInputModifierSwizzleAxis>(Outer);
+        Swizzle->Order = SwizzleOrder;
+        Mapping.Modifiers.Add(Swizzle);
+    }
+}
+
 
 AStrategyPlayerController::AStrategyPlayerController(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer)
@@ -25,9 +56,10 @@ AStrategyPlayerController::AStrategyPlayerController(const FObjectInitializer& O
 	bShowMouseCursor = true;
 }
 
+#if 0
 void AStrategyPlayerController::SetupInputComponent()
 {
-	Super::SetupInputComponent();
+    Super::SetupInputComponent();
 
 	InputHandler = NewObject<UStrategyInput>(this);
 
@@ -47,6 +79,41 @@ void AStrategyPlayerController::SetupInputComponent()
 	ToggleInGameMenuBinding.bExecuteWhenPaused = true;
 
 }
+#else
+void AStrategyPlayerController::SetupInputComponent()
+{
+    Super::SetupInputComponent();
+
+    TootInputMappingCtx = NewObject<UInputMappingContext>(this);
+
+        ActLMBClicked = NewObject<UInputAction>(this);
+    ActLMBClicked->ValueType = EInputActionValueType::Boolean;
+    MapKey(TootInputMappingCtx, ActLMBClicked, EKeys::LeftMouseButton);
+
+
+   if(UEnhancedInputComponent* inputComp = Cast<UEnhancedInputComponent>(InputComponent))
+   {
+    inputComp->BindAction(ActLMBClicked, ETriggerEvent::Started , this, &AStrategyPlayerController::ActLMBClicked_Handler );
+    inputComp->BindAction(ActLMBClicked, ETriggerEvent::Completed , this, &AStrategyPlayerController::ActLMBClicked_Handler );
+   }
+
+
+
+    ULocalPlayer* localPlayer = GetLocalPlayer();
+    check(localPlayer);
+
+    UEnhancedInputLocalPlayerSubsystem* inputSys = localPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>();
+    check(inputSys);
+
+
+
+    inputSys->ClearAllMappings();
+
+    inputSys->AddMappingContext(TootInputMappingCtx, 0);
+
+}
+
+#endif
 
 void AStrategyPlayerController::GetAudioListenerPosition(FVector& OutLocation, FVector& OutFrontDir, FVector& OutRightDir) const
 {
@@ -88,6 +155,27 @@ void AStrategyPlayerController::GetAudioListenerPosition(FVector& OutLocation, F
 	}
 }
 
+
+
+
+void AStrategyPlayerController::ActLMBClicked_Handler(const FInputActionValue &ActionValue)
+{
+   bool isDown =  ActionValue[0] > 0.f;
+   // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f,%f,") , __func__  , ActionValue[0],ActionValue[1],ActionValue[2]);
+
+    if(isDown){
+        ULocalPlayer* localplayer = Cast<ULocalPlayer>(GetLocalPlayer());
+        check(localplayer);
+        FVector2D mousePos;
+        if(localplayer->ViewportClient->GetMousePosition(mousePos)){
+            OnTapPressed(mousePos, FApp::GetDeltaTime());
+        }
+
+    }
+
+
+}
+
 void AStrategyPlayerController::OnToggleInGameMenu()
 {
     AStrategyHUD* const MyHUD1 = Cast<AStrategyHUD>(GetHUD());
@@ -112,6 +200,9 @@ void AStrategyPlayerController::UpdateRotation(float DeltaTime)
 
 void AStrategyPlayerController::ProcessPlayerInput(const float DeltaTime, const bool bGamePaused)
 {
+
+  //  UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);
+
 	if (!bGamePaused && PlayerInput && InputHandler && !bIgnoreInput)
 	{
 		InputHandler->UpdateDetection(DeltaTime);
@@ -128,18 +219,20 @@ void AStrategyPlayerController::ProcessPlayerInput(const float DeltaTime, const 
 			// Create the bounds for the minimap so we can add it as a 'no scroll' zone.
 			AStrategyHUD* const HUD = Cast<AStrategyHUD>(GetHUD());
 			AStrategyGameState const* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
-			if( (MyGameState != NULL ) && ( MyGameState->MiniMapCamera.IsValid() == true ) )
+            if(  MyGameState != NULL   &&  MyGameState->MiniMapCamera.IsValid()  )
 			{
 				if( LocalPlayer->ViewportClient != NULL )
 				{
-                const FViewport* const Viewport = reinterpret_cast  < FViewport *  >( GEngine->GameViewport->Viewport );
-                    const FIntPoint ViewportSize = Viewport->GetSizeXY() ;// LocalPlayer->ViewportClient->Viewport->GetSizeXY();
+                    const FSceneViewport* const Viewport =   LocalPlayer->ViewportClient->GetGameViewport()  ;
+                    const FIntPoint ViewportSize = Viewport->GetSizeXY() ;
 					const uint32 ViewTop = FMath::TruncToInt(LocalPlayer->Origin.Y * ViewportSize.Y);
 					const uint32 ViewBottom = ViewTop + FMath::TruncToInt(LocalPlayer->Size.Y * ViewportSize.Y);
 
 					FVector TopLeft( HUD->MiniMapMargin, ViewBottom - HUD->MiniMapMargin - MyGameState->MiniMapCamera->MiniMapHeight, 0 );
 					FVector BottomRight( (int32)MyGameState->MiniMapCamera->MiniMapWidth, MyGameState->MiniMapCamera->MiniMapHeight, 0 );
-					FBox MiniMapBounds( TopLeft, TopLeft + BottomRight );
+
+
+                    FBox MiniMapBounds( TopLeft, TopLeft + BottomRight );
 					StrategyPawn->GetStrategyCameraComponent()->AddNoScrollZone( MiniMapBounds );
 					StrategyPawn->GetStrategyCameraComponent()->UpdateCameraMovement( this );
 				}
@@ -398,3 +491,8 @@ void AStrategyPlayerController::MouseReleasedOverMinimap()
 
 //     return true;
 // }
+
+
+
+
+
