@@ -66,7 +66,19 @@ public:
     TObjectPtr<class UInputMappingContext> TootInputMappingCtx;
 
     UPROPERTY()
-    class UInputAction* ActLMBClicked ;
+      UInputAction* ActLMBClicked ;
+    UPROPERTY()
+      UInputAction* ActTapped ;
+    UPROPERTY()
+      UInputAction* ActPanning ;
+     UPROPERTY()
+       UInputAction* ActPinching ;
+
+
+     UPROPERTY()
+       UInputAction* ActMouseWheel ;
+
+
 
 protected:
     /** update input detection */
@@ -120,7 +132,11 @@ protected:
 
 
 private:
-    void ActLMBClicked_Handler(const struct FInputActionValue& ActionValue);
+  //  void ActLMBClicked_Handler(const struct FInputActionValue& ActionValue);
+    void ActTapped_Handler(const struct FInputActionValue& ActionValue);
+    void ActPanStart_Handler(const struct FInputActionValue& ActionValue);
+    void ActPanning_Handler(const struct FInputActionValue& ActionValue);
+    void ActPanEnd_Handler(const struct FInputActionValue& ActionValue);
 
 
 private:

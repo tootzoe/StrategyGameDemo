@@ -43,7 +43,7 @@ void AStrategyGameMode::InitGameState()
     AStrategyGameState* const gameState = GetGameState<AStrategyGameState>();
     if (gameState)
 	{
-        EGameDifficulty::Type const NewDifficulty = (EGameDifficulty::Type) UGameplayStatics::GetIntOption(OptionsString, DifficultyOptionName, 2);
+        EGameDifficulty::Type const NewDifficulty = (EGameDifficulty::Type) UGameplayStatics::GetIntOption(OptionsString, DifficultyOptionName, 0);
         gameState->SetGameDifficulty(NewDifficulty);
 
 		// start the game!

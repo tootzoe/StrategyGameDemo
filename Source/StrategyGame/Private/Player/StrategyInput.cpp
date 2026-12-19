@@ -4,7 +4,7 @@
 
 
 #include "GameFramework/PlayerInput.h"
-
+#include "Player/StrategyPlayerController.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyInput)
 
@@ -61,7 +61,7 @@ void UStrategyInput::ProcessKeyStates(float DeltaTime)
 	}
 }
 
-#include "Player/StrategyPlayerController.h"
+
 void UStrategyInput::UpdateGameKeys(float DeltaTime)
 {
 	AStrategyPlayerController* MyController = CastChecked<AStrategyPlayerController>(GetOuter());

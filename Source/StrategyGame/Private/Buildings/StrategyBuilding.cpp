@@ -94,11 +94,14 @@ void AStrategyBuilding::Destroyed()
 
 void AStrategyBuilding::OnInputTap_Implementation()
 {
+
+    UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);
+
 	if (bIsActionMenuDisplayed)
 	{
 		HideActionMenu();
 	}
-	else
+    else
 	{
 		ShowActionMenu();
 	}

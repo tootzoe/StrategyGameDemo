@@ -41,6 +41,11 @@ public:
 	
 	/* Returns a pointer to the strategy camera component the pawn has. */
 	UStrategyCameraComponent* GetStrategyCameraComponent();
+
+    private:
+
+        void ActPinching_Handler(const struct FInputActionValue& ActionValue);
+
 };
 
 

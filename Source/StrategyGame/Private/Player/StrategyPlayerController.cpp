@@ -20,6 +20,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/HitResult.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyPlayerController)
 
@@ -86,15 +87,44 @@ void AStrategyPlayerController::SetupInputComponent()
 
     TootInputMappingCtx = NewObject<UInputMappingContext>(this);
 
-        ActLMBClicked = NewObject<UInputAction>(this);
-    ActLMBClicked->ValueType = EInputActionValueType::Boolean;
-    MapKey(TootInputMappingCtx, ActLMBClicked, EKeys::LeftMouseButton);
+    //     ActLMBClicked = NewObject<UInputAction>(this);
+    // ActLMBClicked->ValueType = EInputActionValueType::Boolean;
+    // MapKey(TootInputMappingCtx, ActLMBClicked, EKeys::LeftMouseButton);
+    //
+    ActTapped = NewObject<UInputAction>(this);
+    ActTapped->ValueType = EInputActionValueType::Axis2D;
+    MapKey(TootInputMappingCtx, ActTapped, EKeys::Gesture_Tap);
+    //
+    ActPanning = NewObject<UInputAction>(this);
+    ActPanning->ValueType = EInputActionValueType::Axis2D;
+    MapKey(TootInputMappingCtx, ActPanning, EKeys::Gesture_Pan);
+    //
+    ActPinching = NewObject<UInputAction>(this);
+    ActPinching->ValueType = EInputActionValueType::Axis1D;
+    MapKey(TootInputMappingCtx, ActPinching, EKeys::Gesture_Pinch);
+
+#if PLATFORM_DESKTOP
+        ActMouseWheel = NewObject<UInputAction>(this);
+    ActMouseWheel->ValueType = EInputActionValueType::Axis1D;
+    MapKey(TootInputMappingCtx, ActMouseWheel, EKeys::MouseWheelAxis);
+
+#endif
 
 
    if(UEnhancedInputComponent* inputComp = Cast<UEnhancedInputComponent>(InputComponent))
    {
-    inputComp->BindAction(ActLMBClicked, ETriggerEvent::Started , this, &AStrategyPlayerController::ActLMBClicked_Handler );
-    inputComp->BindAction(ActLMBClicked, ETriggerEvent::Completed , this, &AStrategyPlayerController::ActLMBClicked_Handler );
+   // inputComp->BindAction(ActLMBClicked, ETriggerEvent::Started , this, &AStrategyPlayerController::ActLMBClicked_Handler );
+    //inputComp->BindAction(ActLMBClicked, ETriggerEvent::Completed , this, &AStrategyPlayerController::ActLMBClicked_Handler );
+   //
+    inputComp->BindAction(ActTapped, ETriggerEvent::Started , this, &AStrategyPlayerController::ActTapped_Handler );
+
+    //
+    inputComp->BindAction(ActPanning, ETriggerEvent::Started , this, &AStrategyPlayerController::ActPanStart_Handler );
+    inputComp->BindAction(ActPanning, ETriggerEvent::Triggered , this, &AStrategyPlayerController::ActPanning_Handler );
+    inputComp->BindAction(ActPanning, ETriggerEvent::Completed , this, &AStrategyPlayerController::ActPanEnd_Handler );
+    //
+
+
    }
 
 
@@ -158,23 +188,98 @@ void AStrategyPlayerController::GetAudioListenerPosition(FVector& OutLocation, F
 
 
 
-void AStrategyPlayerController::ActLMBClicked_Handler(const FInputActionValue &ActionValue)
-{
-   bool isDown =  ActionValue[0] > 0.f;
-   // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f,%f,") , __func__  , ActionValue[0],ActionValue[1],ActionValue[2]);
+// void AStrategyPlayerController::ActLMBClicked_Handler(const FInputActionValue &ActionValue)
+// {
+//    bool isDown =  ActionValue[0] > 0.f;
+//    // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f,%f,") , __func__  , ActionValue[0],ActionValue[1],ActionValue[2]);
 
-    if(isDown){
-        ULocalPlayer* localplayer = Cast<ULocalPlayer>(GetLocalPlayer());
-        check(localplayer);
-        FVector2D mousePos;
-        if(localplayer->ViewportClient->GetMousePosition(mousePos)){
-            OnTapPressed(mousePos, FApp::GetDeltaTime());
+//     if(isDown){
+//         ULocalPlayer* localplayer = Cast<ULocalPlayer>(GetLocalPlayer());
+//         check(localplayer);
+//         FVector2D mousePos;
+//         if(localplayer->ViewportClient->GetMousePosition(mousePos)){
+//             OnTapPressed(mousePos, FApp::GetDeltaTime());
+//         }
+
+//     }
+
+
+// }
+
+
+static const FVector2D GetTouchScrPos(const AStrategyPlayerController* const pc)
+{
+       FVector2f pos = FVector2f::ZeroVector;
+       bool isPressed;
+        pc-> GetInputTouchState(ETouchIndex::Touch1,pos.X, pos.Y, isPressed );
+
+
+       // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f ") , __func__  , pos.X, pos.Y);
+
+    return FVector2D(pos);
+}
+
+void AStrategyPlayerController::ActPanStart_Handler(const FInputActionValue &ActionValue)
+{
+    // FVector2f pos;
+    // bool isPressed;
+    // GetInputTouchState(ETouchIndex::Touch1,pos.X, pos.Y, isPressed );
+    //   UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f ") , __func__  , pos.X, pos.Y);
+
+   // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);
+
+        if (GetCameraComponent() != NULL)
+        {
+            GetCameraComponent()->OnSwipeStarted(GetTouchScrPos(this));
+
+        }
+}
+void AStrategyPlayerController::ActPanning_Handler(const FInputActionValue &ActionValue)
+{
+     // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f,%f,") , __func__  , ActionValue[0],ActionValue[1],ActionValue[2]);
+    //    FVector2f pos;
+    // bool isPressed;
+    // GetInputTouchState(ETouchIndex::Touch1,pos.X, pos.Y, isPressed );
+
+        if (GetCameraComponent() != NULL)
+        {
+            GetCameraComponent()->OnSwipeUpdate(GetTouchScrPos(this));
+
         }
 
-    }
+}
 
+void AStrategyPlayerController::ActPanEnd_Handler(const FInputActionValue &ActionValue)
+{
+    // FVector2f pos;
+    // bool isPressed;
+    // GetInputTouchState(ETouchIndex::Touch1,pos.X, pos.Y, isPressed );
+    //  UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f ") , __func__  , pos.X, pos.Y);
+
+
+        if (GetCameraComponent() != NULL)
+        {
+            GetCameraComponent()->OnSwipeReleased(GetTouchScrPos(this));
+
+        }
+}
+
+
+void AStrategyPlayerController::ActTapped_Handler(const FInputActionValue &ActionValue)
+{
+    // FHitResult hitRsl;
+    // ETraceTypeQuery traceType = UEngineTypes::ConvertToTraceType(ECC_Visibility);
+    // GetHitResultUnderFingerByChannel(ETouchIndex::Touch1, traceType , false, hitRsl);
+
+    // if(hitRsl.bBlockingHit){
+
+       OnTapPressed(GetTouchScrPos(this), FApp::GetDeltaTime());
+
+   // }
 
 }
+
+
 
 void AStrategyPlayerController::OnToggleInGameMenu()
 {
@@ -205,7 +310,7 @@ void AStrategyPlayerController::ProcessPlayerInput(const float DeltaTime, const 
 
 	if (!bGamePaused && PlayerInput && InputHandler && !bIgnoreInput)
 	{
-		InputHandler->UpdateDetection(DeltaTime);
+        InputHandler->UpdateDetection(DeltaTime);
 	}
 
 	Super::ProcessPlayerInput(DeltaTime, bGamePaused);
@@ -306,11 +411,12 @@ void AStrategyPlayerController::OnTapPressed(const FVector2D& ScreenPosition, fl
 {
 	FVector WorldPosition(0.f);
 	AActor* const HitActor = GetFriendlyTarget(ScreenPosition, WorldPosition);
-	
+
 	SetSelectedActor(HitActor, WorldPosition);
 
+
 	if (HitActor && HitActor->GetClass()->ImplementsInterface(UStrategyInputInterface::StaticClass()) )
-	{
+    {
 		IStrategyInputInterface::Execute_OnInputTap(HitActor);
 	}
 }

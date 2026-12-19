@@ -292,7 +292,7 @@ void UStrategyCameraComponent::SetCameraTarget(const FVector& CameraTarget)
 
 void UStrategyCameraComponent::SetZoomLevel(float NewLevel)
 {
-    UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs , NewLevel = %f min = %f, max = %f") , __func__ , NewLevel ,MinZoomLevel ,MaxZoomLevel);
+   // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs , NewLevel = %f min = %f, max = %f") , __func__ , NewLevel ,MinZoomLevel ,MaxZoomLevel);
 	ZoomAlpha = FMath::Clamp(NewLevel, MinZoomLevel, MaxZoomLevel);
 }
 
