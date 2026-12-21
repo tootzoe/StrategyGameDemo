@@ -57,7 +57,8 @@ AStrategyPlayerController::AStrategyPlayerController(const FObjectInitializer& O
 	bShowMouseCursor = true;
 }
 
-#if 0
+
+#if 1
 void AStrategyPlayerController::SetupInputComponent()
 {
     Super::SetupInputComponent();
@@ -230,22 +231,28 @@ void AStrategyPlayerController::ActPanStart_Handler(const FInputActionValue &Act
 
         if (GetCameraComponent() != NULL)
         {
-            GetCameraComponent()->OnSwipeStarted(GetTouchScrPos(this));
+          //  GetCameraComponent()->OnSwipeStarted(GetTouchScrPos(this));
 
         }
 }
 void AStrategyPlayerController::ActPanning_Handler(const FInputActionValue &ActionValue)
 {
-     // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f,%f,") , __func__  , ActionValue[0],ActionValue[1],ActionValue[2]);
+    // UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs ....... %f,%f,%f,") , __func__  , ActionValue[0],ActionValue[1],ActionValue[2]);
     //    FVector2f pos;
     // bool isPressed;
     // GetInputTouchState(ETouchIndex::Touch1,pos.X, pos.Y, isPressed );
 
         if (GetCameraComponent() != NULL)
         {
-            GetCameraComponent()->OnSwipeUpdate(GetTouchScrPos(this));
+          //  GetCameraComponent()->OnSwipeUpdate(GetTouchScrPos(this));
 
         }
+
+
+    //     if (GetSpectatorPawn())
+    // {
+    //     GetSpectatorPawn()->AddMovementInput(ActionValue.Get<FVector>(), 1.f);
+    // }
 
 }
 
@@ -259,7 +266,7 @@ void AStrategyPlayerController::ActPanEnd_Handler(const FInputActionValue &Actio
 
         if (GetCameraComponent() != NULL)
         {
-            GetCameraComponent()->OnSwipeReleased(GetTouchScrPos(this));
+          //  GetCameraComponent()->OnSwipeReleased(GetTouchScrPos(this));
 
         }
 }
@@ -273,7 +280,7 @@ void AStrategyPlayerController::ActTapped_Handler(const FInputActionValue &Actio
 
     // if(hitRsl.bBlockingHit){
 
-       OnTapPressed(GetTouchScrPos(this), FApp::GetDeltaTime());
+   //    OnTapPressed(GetTouchScrPos(this), FApp::GetDeltaTime());
 
    // }
 
@@ -323,6 +330,7 @@ void AStrategyPlayerController::ProcessPlayerInput(const float DeltaTime, const 
 		{
 			// Create the bounds for the minimap so we can add it as a 'no scroll' zone.
 			AStrategyHUD* const HUD = Cast<AStrategyHUD>(GetHUD());
+
 			AStrategyGameState const* const MyGameState = GetWorld()->GetGameState<AStrategyGameState>();
             if(  MyGameState != NULL   &&  MyGameState->MiniMapCamera.IsValid()  )
 			{
@@ -377,7 +385,7 @@ void AStrategyPlayerController::SetIgnoreInput(bool bIgnore)
 uint8 AStrategyPlayerController::GetTeamNum() const
 {
 	return EStrategyTeam::Player;
-};
+}
 
 void AStrategyPlayerController::SetSelectedActor(AActor* NewSelectedActor, const FVector& NewPosition)
 {
@@ -426,6 +434,7 @@ void AStrategyPlayerController::OnHoldPressed(const FVector2D& ScreenPosition, f
 	FVector WorldPosition(0.0f);
 	AActor* const HitActor = GetFriendlyTarget(ScreenPosition, WorldPosition);
 
+
 	SetSelectedActor(HitActor, WorldPosition);
 
 	if ( HitActor && HitActor->GetClass()->ImplementsInterface(UStrategyInputInterface::StaticClass()) )
@@ -466,6 +475,8 @@ void AStrategyPlayerController::OnSwipeStarted(const FVector2D& AnchorPosition, 
 
 void AStrategyPlayerController::OnSwipeUpdate(const FVector2D& ScreenPosition, float DownTime)
 {
+    //{UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%ls , %dx%d") ,  *ScreenPosition.ToString(),  scrW,scrH);}
+
 	AActor* const Selected = SelectedActor.Get();
 	if ( Selected && Selected->GetClass()->ImplementsInterface(UStrategyInputInterface::StaticClass()) )
 	{
@@ -480,10 +491,20 @@ void AStrategyPlayerController::OnSwipeUpdate(const FVector2D& ScreenPosition, f
 	}
 	else
 	{
-		if (GetCameraComponent() != NULL)
-		{
-			GetCameraComponent()->OnSwipeUpdate(ScreenPosition);
-		}
+       static int32 scrW =0, scrH = 0;
+       if(scrW == 0){  GetViewportSize(scrW, scrH);  }
+
+        if(ScreenPosition.X < scrW * .25f ){  // left hand area
+
+        }else if(ScreenPosition.X > scrW * .25f * 3.f ){  // right hand area
+
+        }else {
+
+            if (GetCameraComponent() != NULL)
+            {
+                GetCameraComponent()->OnSwipeUpdate(ScreenPosition);
+            }
+        }
 	}
 
 	PrevSwipeScreenPosition = ScreenPosition;
@@ -519,16 +540,18 @@ void AStrategyPlayerController::OnSwipeTwoPointsStarted(const FVector2D& ScreenP
 
 void AStrategyPlayerController::OnSwipeTwoPointsUpdate(const FVector2D& ScreenPosition1, const FVector2D& ScreenPosition2, float DownTime)
 {
+
+
 	const FVector2D SwipeMidPoint = (ScreenPosition1 + ScreenPosition2) * 0.5f;
 	const FVector MoveDir = FVector(SwipeMidPoint - PrevSwipeMidPoint, 0.0f).GetSafeNormal();
-	const float SwipeSpeed = 10000.0f;
+    const float SwipeSpeed = 10000.0f * 2.0f;
 
 	const FRotationMatrix R(PlayerCameraManager->GetCameraRotation() + FRotator(0.0, 90.0, 0.0));
 	const FVector WorldSpaceAccel = R.TransformVector(MoveDir) * SwipeSpeed;
 	if (GetSpectatorPawn())
 	{
-		GetSpectatorPawn()->AddMovementInput(WorldSpaceAccel, 1.f);
-	}	
+        GetSpectatorPawn()->AddMovementInput(WorldSpaceAccel, 1.f  );
+    }
 
 	PrevSwipeMidPoint = SwipeMidPoint;
 }

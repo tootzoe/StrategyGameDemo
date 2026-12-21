@@ -35,7 +35,7 @@ void AStrategySpectatorPawn::OnMouseScrollDown()
 void AStrategySpectatorPawn::SetupPlayerInputComponent(UInputComponent* inputComponent)
 {
     check(inputComponent);
-    #if 0
+    #if 1
     inputComponent->BindAction("ZoomOut", IE_Pressed, this, &AStrategySpectatorPawn::OnMouseScrollUp);
     inputComponent->BindAction("ZoomIn", IE_Pressed, this, &AStrategySpectatorPawn::OnMouseScrollDown);
 

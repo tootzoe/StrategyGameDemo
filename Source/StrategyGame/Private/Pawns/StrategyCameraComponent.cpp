@@ -19,7 +19,7 @@ UStrategyCameraComponent::UStrategyCameraComponent(const FObjectInitializer& Obj
 	: Super(ObjectInitializer)
 {
 	ZoomAlpha = 1.0f;
-	CameraScrollSpeed = 4000.0f;
+    CameraScrollSpeed = 4000.0f * 2.0f;
 	MinZoomLevel = 0.4f;
 	MaxZoomLevel = 1.0f;
 	MiniMapBoundsLimit = 0.8f;

@@ -63,7 +63,7 @@ void AStrategyGameState::OnActorDamaged(AActor* InActor, float Damage, AControll
 
 void AStrategyGameState::OnCharSpawned(AStrategyChar* InChar)
 {
-    if ( InChar && !InChar  ->IsPendingKillPending()  )
+    if ( InChar && !InChar ->IsPendingKillPending()  )
     {
         AddChar(InChar);
     }

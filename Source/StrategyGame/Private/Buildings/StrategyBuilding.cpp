@@ -63,9 +63,7 @@ void AStrategyBuilding::PostLoad()
 	Super::PostLoad();
 	// only do this for BP
 	if(IsTemplate() && RootComponent)
-	{
-        //RootComponent->RelativeRotation = FRotator::ZeroRotator;
-        //RootComponent->RelativeLocation = FVector::ZeroVector;
+    {
         RootComponent->SetRelativeRotation(FRotator::ZeroRotator);
         RootComponent->SetRelativeLocation(FVector::ZeroVector);
 	}
@@ -94,8 +92,6 @@ void AStrategyBuilding::Destroyed()
 
 void AStrategyBuilding::OnInputTap_Implementation()
 {
-
-    UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);
 
 	if (bIsActionMenuDisplayed)
 	{

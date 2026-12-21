@@ -81,7 +81,7 @@ class AStrategyBuilding : public AActor,
 	// Touch
 
 	/** handle touch events */
-	virtual void NotifyActorBeginOverlap(AActor* Other);
+    virtual void NotifyActorBeginOverlap(AActor* Other) override;
 
 	/** Check if building can affect char */
 	UFUNCTION(BlueprintCallable, Category=Building)

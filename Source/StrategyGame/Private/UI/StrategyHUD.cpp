@@ -333,6 +333,7 @@ void AStrategyHUD::DrawLives() const
 
     uint8 const Lives = Brewery ? Brewery->GetNumberOfLives() : 0;
 
+
     float const TextureDrawWidth = LivesTexture->GetSurfaceWidth() * UIScale;
     float const TextureDrawHeight =  LivesTexture->GetSurfaceHeight() * UIScale;
 

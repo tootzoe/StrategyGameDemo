@@ -72,19 +72,21 @@ void UStrategyInput::UpdateGameKeys(float DeltaTime)
 	 
     for (int32 i = 0;  i < CurrTouchState.Num(); i++)
     {
-       if ( CurrTouchState[i] .Pressure != 0)
+       if ( CurrTouchState[i] .Pressure != 0.f)
 		{
-            CurrentTouchState |= (1 << i++);
+            CurrentTouchState |= (1 << i);
 		}
 	}
+
 
     // detection
      FVector2D LocalPosition1 = FVector2D(CurrTouchState[0].ViewportRelativeLocation.X, CurrTouchState[0].ViewportRelativeLocation.Y);
     FVector2D  LocalPosition2 = FVector2D(CurrTouchState[1].ViewportRelativeLocation.X, CurrTouchState[1].ViewportRelativeLocation.Y);
 
+
 	DetectOnePointActions(CurrentTouchState & 1, PrevTouchState & 1, DeltaTime, LocalPosition1, TouchAnchors[0], Touch0DownTime);
-	DetectTwoPointsActions((CurrentTouchState & 1) && (CurrentTouchState & 2), (PrevTouchState & 1) && (PrevTouchState & 2),
-		DeltaTime, LocalPosition1, LocalPosition2);
+    DetectTwoPointsActions((CurrentTouchState & 1) && (CurrentTouchState & 2), (PrevTouchState & 1) && (PrevTouchState & 2),
+        DeltaTime, LocalPosition1, LocalPosition2);
 
 	// save states
 	PrevTouchState = CurrentTouchState;
@@ -168,9 +170,10 @@ void UStrategyInput::DetectOnePointActions(bool bCurrentState, bool bPrevState, 
 
 void UStrategyInput::DetectTwoPointsActions(bool bCurrentState, bool bPrevState, float DeltaTime, const FVector2D& CurrentPosition1, const FVector2D& CurrentPosition2)
 {
-	const float MaxSwipeDistance = 150.0f;			// swipe only if initial distance is lower
-	const float PinchDistanceThreshold = 150.0f;		// don't break pinch if distance exceeded threshold
-	const float PinchMoveThreshold = 50.0f;			// break pinch if midpoint moved further from initial spot 
+    const float MaxSwipeDistance = 320.0f;			// swipe only if initial distance is lower
+    const float MaxInitPinchDistance = 520.0f;			// pinch only if initial distance is lower
+    const float PinchDistanceThreshold = 150.0f * 2.0f;		// don't break pinch if distance exceeded threshold
+    const float PinchMoveThreshold = 50.0f* 2.0f;			// break pinch if midpoint moved further from initial spot
 
 	bTwoPointsTouch = bCurrentState;
 	if (bCurrentState)
@@ -184,6 +187,9 @@ void UStrategyInput::DetectTwoPointsActions(bool bCurrentState, bool bPrevState,
 			MaxPinchDistanceSq = 0.0f;
 
 			const float DistanceSq = (CurrentPosition1 - CurrentPosition2).SizeSquared();
+
+          //  UE_LOGF(LogTemp, Warning, UTF8TEXT("DistanceSq m maxSqu....%f , %f") , DistanceSq ,FMath::Square(MaxSwipeDistance));
+
 			if (DistanceSq < FMath::Square(MaxSwipeDistance))
 			{
 				FSimpleKeyState& SwipeState = KeyStateMap.FindOrAdd(EGameKey::SwipeTwoPoints);
@@ -193,11 +199,14 @@ void UStrategyInput::DetectTwoPointsActions(bool bCurrentState, bool bPrevState,
 				SwipeState.DownTime = TwoPointsDownTime;
 			}
 
-			FSimpleKeyState& PinchState = KeyStateMap.FindOrAdd(EGameKey::Pinch);
-			PinchState.Events[IE_Pressed]++;
-			PinchState.Position = CurrentPosition1;
-			PinchState.Position2 = CurrentPosition2;
-			PinchState.DownTime = TwoPointsDownTime;
+        if (DistanceSq < FMath::Square(MaxInitPinchDistance))
+            {
+                FSimpleKeyState& PinchState = KeyStateMap.FindOrAdd(EGameKey::Pinch);
+                PinchState.Events[IE_Pressed]++;
+                PinchState.Position = CurrentPosition1;
+                PinchState.Position2 = CurrentPosition2;
+                PinchState.DownTime = TwoPointsDownTime;
+            }
 		}
 
 		FVector2D AnchorMidPoint = (TouchAnchors[0] + TouchAnchors[1]) * 0.5f;
@@ -210,6 +219,9 @@ void UStrategyInput::DetectTwoPointsActions(bool bCurrentState, bool bPrevState,
 		FSimpleKeyState& SwipeState = KeyStateMap.FindOrAdd(EGameKey::SwipeTwoPoints);
 		if (SwipeState.bDown)
 		{
+
+       //   UE_LOGF(LogTemp, Warning, ("%f < %f, %f > %f") , MovementDistanceSq ,FMath::Square(PinchMoveThreshold) , MaxPinchDistanceSq , FMath::Square(PinchDistanceThreshold));
+
 			bool bFinishSwipe = false;
 			if (MovementDistanceSq < FMath::Square(PinchMoveThreshold) &&
 				MaxPinchDistanceSq > FMath::Square(PinchDistanceThreshold))

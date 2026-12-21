@@ -17,7 +17,7 @@ class AStrategyMiniMapCapture : public ASceneCapture2D
 	// Begin Actor interface
 
 	/** after the game is initialized */
-	virtual void BeginPlay();
+    virtual void BeginPlay() override;
 
 	/** update world bounds if camera position or FOV changed */
 	virtual void Tick(float DeltaSeconds) override;
