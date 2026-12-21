@@ -10,6 +10,16 @@
 #include "UI/Style/StrategyHUDSoundsWidgetStyle.h"
 #include "UI/Style/StrategyHUDWidgetStyle.h"
 #include "Player/StrategyCheatManager.h"
+#include "UI/StrategyHUD.h"
+#include "StrategyStyle.h"
+#include "StrategyGameState.h"
+#include "Pawns/StrategyChar.h"
+#include "Engine/SceneCapture2D.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Components/CapsuleComponent.h"
+#include "Player/StrategyPlayerController.h"
+#include "StrategyGameMode.h"
 
 #include "Engine/Console.h"
 
@@ -268,6 +278,8 @@ float SStrategySlateHUDWidget::GetUIScale() const
 		FVector2D ViewportSize;
 		GEngine->GameViewport->GetViewportSize(ViewportSize);
 		Result = ViewportSize.X / 2048.0f;
+
+        Result = FMath::Max(.5f ,Result);
 	}
 	//as a fall back assume 1024x768
 	return Result;

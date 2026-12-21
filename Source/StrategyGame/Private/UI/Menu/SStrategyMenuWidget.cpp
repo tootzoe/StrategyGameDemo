@@ -12,6 +12,7 @@
 #include "UI/Style/StrategyMenuWidgetStyle.h"
 #include "Runtime/Engine/Classes/Engine/Console.h"
 #include "Widgets/Layout/SDPIScaler.h"
+#include "StrategyStyle.h"
 
 //#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyMenuWidget)
 
@@ -19,7 +20,7 @@
 
 void SStrategyMenuWidget::Construct(const FArguments& InArgs)
 {
-	MenuStyle = &FStrategyStyle::Get().GetWidgetStyle<FStrategyMenuStyle>("DefaultStrategyMenuStyle");
+    MenuStyle = &FStrategyStyle::Get().GetWidgetStyle<FStrategyMenuStyle>("DefaultStrategyMenuStyle");
 
 	bMenuHiding = false;
 	bControlsLocked = false;
@@ -181,9 +182,16 @@ float SStrategyMenuWidget::GetUIScale() const
 		FVector2D ViewportSize;
 		GEngine->GameViewport->GetViewportSize(ViewportSize);
 		Result = ViewportSize.X / 2048.0f;
+
+
+
+       // UE_LOGF(LogTemp, Warning, UTF8TEXT("tootzoe ....%ls , %f") , *ViewportSize .ToString() , Result);
+
+        Result = FMath::Max(.5f ,Result);
+
 	}
 	//as a fall back assume 1024x768
-	return Result;
+    return Result   ;
 }
 
 

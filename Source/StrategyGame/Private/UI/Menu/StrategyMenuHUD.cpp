@@ -11,6 +11,8 @@
 #include "StrategyHelpers.h"
 #include "StrategyGameLoadingScreen.h"
 #include "UI/Style/StrategyHUDSoundsWidgetStyle.h"
+#include "StrategyStyle.h"
+#include "StrategyGameMode.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyMenuHUD)
 

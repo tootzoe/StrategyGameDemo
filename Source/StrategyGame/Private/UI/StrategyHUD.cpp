@@ -3,7 +3,6 @@
 
 #include "UI/StrategyHUD.h"
 
-
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
 #include "Widgets/SViewport.h"
@@ -15,6 +14,15 @@
 #include "Buildings/StrategyBuilding.h"
 #include "Buildings/StrategyBuilding_Brewery.h"
 #include "EngineUtils.h"
+#include "StrategyStyle.h"
+#include "StrategyGameState.h"
+#include "Pawns/StrategyChar.h"
+#include "Engine/SceneCapture2D.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Components/CapsuleComponent.h"
+#include "Player/StrategyPlayerController.h"
+
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyHUD)
 

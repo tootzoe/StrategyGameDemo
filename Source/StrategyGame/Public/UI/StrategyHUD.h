@@ -2,14 +2,16 @@
 
 #pragma once
 
+
 #include "GameFramework/HUD.h"
+#include "StrategyTypes.h"
 
 #include "StrategyHUD.generated.h"
 
 UCLASS()
 class AStrategyHUD : public AHUD
 {
-	GENERATED_UCLASS_BODY()
+    GENERATED_UCLASS_BODY()
 
 public:
 

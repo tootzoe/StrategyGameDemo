@@ -4,6 +4,7 @@
 
 
 #include "GameFramework/HUD.h"
+#include "StrategyTypes.h"
 
 #include "StrategyMenuHUD.generated.h"
 
