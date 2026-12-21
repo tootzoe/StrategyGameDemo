@@ -272,17 +272,26 @@ FReply SStrategySlateHUDWidget::OnFocusReceived(const FGeometry& MyGeometry, con
 
 float SStrategySlateHUDWidget::GetUIScale() const
 {
-	float Result = 0.5f;
-	if ( GEngine && GEngine->GameViewport )
-	{
-		FVector2D ViewportSize;
-		GEngine->GameViewport->GetViewportSize(ViewportSize);
-		Result = ViewportSize.X / 2048.0f;
+     static float Result = 0.5f;
+    if ( GEngine && GEngine->GameViewport )
+    {
+        FVector2D ViewportSize;
+        GEngine->GameViewport->GetViewportSize(ViewportSize);
 
-        Result = FMath::Max(.5f ,Result);
-	}
-	//as a fall back assume 1024x768
-	return Result;
+        static float t = (float)ViewportSize.X;
+
+        if(  t != (float)ViewportSize.X){
+            t = (float)ViewportSize.X;
+            AStrategyPlayerController* const pc = Cast<AStrategyPlayerController>(OwnerHUD->PlayerOwner);
+
+            if(pc){
+                Result = pc->calculateDpiUIScale(t );
+            }
+
+        }
+    }
+
+    return Result   ;
 }
 
 void SStrategySlateHUDWidget::Tick( const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime )

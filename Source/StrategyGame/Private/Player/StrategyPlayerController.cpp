@@ -22,6 +22,9 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/HitResult.h"
 
+#include "Engine/UserInterfaceSettings.h"
+
+
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyPlayerController)
 
 /** Map key to action for mapping context with optional modifiers. */
@@ -49,12 +52,13 @@ static void MapKey(UInputMappingContext* InputMappingContext, UInputAction* Inpu
 
 AStrategyPlayerController::AStrategyPlayerController(const FObjectInitializer& ObjectInitializer) 
 	: Super(ObjectInitializer)
-	, bIgnoreInput(false)
+    , bIgnoreInput(false)
 {
 	CheatClass = UStrategyCheatManager::StaticClass();
     PrimaryActorTick.bCanEverTick = true;
     SetHidden(false);
 	bShowMouseCursor = true;
+
 }
 
 
@@ -610,6 +614,24 @@ void AStrategyPlayerController::MouseReleasedOverMinimap()
 	{
 		GetCameraComponent()->EndSwipeNow();
 	}
+}
+
+float AStrategyPlayerController::calculateDpiUIScale(float timeVal)
+{
+   float defaultVal = .5f;
+     const UUserInterfaceSettings* UISettings = GetDefault<UUserInterfaceSettings>();
+
+    if (UISettings)
+    {
+        const FRuntimeFloatCurve& dpiCurve = UISettings->UIScaleCurve;
+
+        if (const FRichCurve* RichCurve = dpiCurve.GetRichCurveConst())
+        {
+            return RichCurve->Eval(timeVal , defaultVal);
+        }
+    }
+
+    return defaultVal;
 }
 
 

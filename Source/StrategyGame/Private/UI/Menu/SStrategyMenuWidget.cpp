@@ -13,6 +13,7 @@
 #include "Runtime/Engine/Classes/Engine/Console.h"
 #include "Widgets/Layout/SDPIScaler.h"
 #include "StrategyStyle.h"
+#include "Player/StrategyPlayerController.h"
 
 //#include UE_INLINE_GENERATED_CPP_BY_NAME(SStrategyMenuWidget)
 
@@ -26,26 +27,27 @@ void SStrategyMenuWidget::Construct(const FArguments& InArgs)
 	bControlsLocked = false;
 	SelectedIndex = 0;
 	MyMenuHUD = InArgs._MenuHUD;
-  //  Visibility.Bind(this, &SStrategyMenuWidget::GetVisibility); //tootzoe
+  //  Visibility.Bind(this, &SStrategyMenuWidget::GetVisibility);
 	UIScale.Bind(this, &SStrategyMenuWidget::GetUIScale);
 	MenuPaddingX = 80.0f;
 	MenuPaddingY = 30.0f;
 	const float BgPadding = 20.0f;
-	MenuOffsetX = 500.0f;
-	MenuOffsetY = 200.0f;
+    MenuOffsetX = 160.0f;
+    MenuOffsetY = 200.0f;
 
 	ChildSlot
 	[
 		SNew(SDPIScaler)
-		.DPIScale(UIScale)
+        .DPIScale(UIScale )
 		[
 			SNew(SOverlay)
 			+ SOverlay::Slot()
-			.HAlign(HAlign_Fill)
-			.VAlign(VAlign_Fill)
+            .HAlign(HAlign_Fill)
+            .VAlign(VAlign_Fill)
 			[
-				SNew(SImage)
-				.Image(&MenuStyle->BackgroundBrush)
+
+                SNew(SImage)
+                 .Image(&MenuStyle->BackgroundBrush)
 			]
 			+ SOverlay::Slot()
 			.HAlign(HAlign_Fill)
@@ -118,15 +120,16 @@ void SStrategyMenuWidget::Construct(const FArguments& InArgs)
 			.HAlign(HAlign_Fill)
 			.VAlign(VAlign_Fill)
 			[
-				SNew(SCanvas)
-				.Visibility(EVisibility::HitTestInvisible)
-				+SCanvas::Slot()
-				.Position(TAttribute<FVector2D>(this, &SStrategyMenuWidget::GetTopDecorPosition))
-				.Size(TAttribute<FVector2D>(this, &SStrategyMenuWidget::GetTopDecorSize))
-				[
-					SAssignNew(TopDecorImage,SImage)
-					.Image(&MenuStyle->TopDecoration)
-				]
+             //   SNew(SSpacer)
+            SNew(SCanvas)
+                .Visibility(EVisibility::HitTestInvisible)
+                +SCanvas::Slot()
+                .Position(TAttribute<FVector2D>(this, &SStrategyMenuWidget::GetTopDecorPosition))
+                .Size(TAttribute<FVector2D>(this, &SStrategyMenuWidget::GetTopDecorSize))
+                [
+                    SAssignNew(TopDecorImage,SImage)
+                    .Image(&MenuStyle->TopDecoration)
+                ]
 			]
 		]
 	];
@@ -176,21 +179,25 @@ FVector2D SStrategyMenuWidget::GetTopDecorSize() const
 
 float SStrategyMenuWidget::GetUIScale() const
 {
-	float Result = 0.5f;
-	if ( GEngine && GEngine->GameViewport )
-	{
-		FVector2D ViewportSize;
-		GEngine->GameViewport->GetViewportSize(ViewportSize);
-		Result = ViewportSize.X / 2048.0f;
+   static float Result = 0.5f;
+    if ( GEngine && GEngine->GameViewport )
+    {
+        FVector2D ViewportSize;
+        GEngine->GameViewport->GetViewportSize(ViewportSize);
 
+        static float t = (float)ViewportSize.X;
 
+        if(  t != (float)ViewportSize.X){
+            t = (float)ViewportSize.X;
+            AStrategyPlayerController* const pc = Cast<AStrategyPlayerController>(MyMenuHUD->PlayerOwner);
 
-       // UE_LOGF(LogTemp, Warning, UTF8TEXT("tootzoe ....%ls , %f") , *ViewportSize .ToString() , Result);
+            if(pc){
+                Result = pc->calculateDpiUIScale(t );
+            }
+            {UE_LOGF(LogTemp, Warning, UTF8TEXT("msg...ttt = %f  Result = %f") , t ,Result);}
+        }
+    }
 
-        Result = FMath::Max(.5f ,Result);
-
-	}
-	//as a fall back assume 1024x768
     return Result   ;
 }
 
@@ -363,17 +370,20 @@ void SStrategyMenuWidget::Tick( const FGeometry& AllottedGeometry, const double 
 FMargin SStrategyMenuWidget::GetMenuOffset() const
 {
 	FMargin Result;
+   // float dpiUIScale = 0.52f;
     FVector2D CurrentViewportSize = FVector2D::ZeroVector;
 	if (GEngine && GEngine->GameViewport)
 	{
 		GEngine->GameViewport->GetViewportSize(CurrentViewportSize);
-	}
-	const float WidgetWidth = LeftBox->GetDesiredSize().X + MenuPaddingX*2;
-	const float WidgetHeight = LeftBox->GetDesiredSize().Y + MenuPaddingY*2;
-	const float Scale = UIScale.Get();
+    }
+
+    const float WidgetWidth = LeftBox->GetDesiredSize().X + MenuPaddingX*2;
+    const float Scale =   UIScale.Get();
 	const float OffsetX = (CurrentViewportSize.X / Scale - WidgetWidth) / 2.0f + MenuOffsetX;
 	const float AnimProgress = ButtonsPosXCurve.GetLerp();
-	Result = FMargin(OffsetX + (CurrentViewportSize.X / Scale) - AnimProgress * (CurrentViewportSize.X / Scale), MenuOffsetY, 0, 0);
+    Result = FMargin(OffsetX + (CurrentViewportSize.X / Scale) - AnimProgress * (CurrentViewportSize.X / Scale),
+                     MenuOffsetY, 0, 0);
+
 	return Result;
 }
 

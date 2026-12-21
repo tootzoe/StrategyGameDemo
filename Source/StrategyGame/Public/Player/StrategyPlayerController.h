@@ -15,7 +15,7 @@ class AStrategySpectatorPawn;
 class UStrategyCameraComponent;
 class UInputAction;
 	
-UCLASS()
+UCLASS( )
 class AStrategyPlayerController : public APlayerController, public IStrategyTeamInterface
 {
 	GENERATED_UCLASS_BODY()
@@ -61,6 +61,12 @@ public:
 	
 	/** Handler for mouse release over minimap. */
 	void MouseReleasedOverMinimap();
+
+    //
+    float calculateDpiUIScale(float timeVal);
+
+
+
 
     UPROPERTY()
     TObjectPtr<class UInputMappingContext> TootInputMappingCtx;
