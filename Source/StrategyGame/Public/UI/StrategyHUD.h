@@ -71,6 +71,8 @@ public:
 	/** current UI scale */
 	float UIScale;
 
+    FVector2D TootDrawPt  = FVector2D::ZeroVector;
+
 protected:
 
 	/** draws mouse pointer */

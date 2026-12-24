@@ -42,9 +42,9 @@ void SStrategySlateHUDWidget::Construct(const FArguments& InArgs)
 	.VAlign(VAlign_Fill)
 	.HAlign(HAlign_Fill)
 	[
-		SNew(SDPIScaler)
-		.DPIScale(UIScale)
-		[
+        // SNew(SDPIScaler)
+        // .DPIScale(UIScale)
+        // [
 
 			SNew(SOverlay)
 			+SOverlay::Slot()
@@ -210,7 +210,7 @@ void SStrategySlateHUDWidget::Construct(const FArguments& InArgs)
 				.OnClicked(this, &SStrategySlateHUDWidget::TogglePauseMenu)
 				.ButtonText(FText::GetEmpty())
 			]
-		]
+        //]
 	];
 
 	{
@@ -277,6 +277,8 @@ float SStrategySlateHUDWidget::GetUIScale() const
     {
         FVector2D ViewportSize;
         GEngine->GameViewport->GetViewportSize(ViewportSize);
+
+       // {UE_LOGF(LogTemp, Warning,  ("ViewportSize....%ls") , *ViewportSize.ToString() );}
 
         static float t = (float)ViewportSize.X;
 
@@ -449,7 +451,18 @@ EVisibility SStrategySlateHUDWidget::GetPauseMenuBgVisibility() const
 
 FVector2D SStrategySlateHUDWidget::GetActionsWidgetPos() const
 {
-	return ActionWidgetPosition.Get();
+   // {UE_LOGF(LogTemp, Warning, UTF8TEXT("ActionWidgetPosition: %ls") , *ActionWidgetPosition.Get().ToString());}
+
+   // OwnerHUD.Get()->TootDrawPt = ActionWidgetPosition.Get();
+
+     float uiScale = GetUIScale();
+     if(uiScale > 10.f){
+         {UE_LOGF(LogTemp, Warning, UTF8TEXT("msg....%hs") , __func__);}
+         return (ActionWidgetPosition.Get() / uiScale) .ClampAxes(0.0, 3000.0);
+     }
+
+    //return (ActionWidgetPosition.Get() / uiScale) .ClampAxes(0.0, 3000.0);
+    return  ActionWidgetPosition.Get()  ;
 }
 
 FReply SStrategySlateHUDWidget::TogglePauseMenu()

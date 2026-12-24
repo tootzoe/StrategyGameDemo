@@ -70,7 +70,7 @@ void AStrategyMiniMapCapture::UpdateWorldBounds()
 
 void AStrategyMiniMapCapture::Tick(float DeltaSeconds)
 {
-	if (CachedFOV != GetCaptureComponent2D()->FOVAngle || CachedLocation != RootComponent->GetComponentLocation() || bTextureChanged)
+    if (CachedFOV != GetCaptureComponent2D()->FOVAngle || CachedLocation != RootComponent->GetComponentLocation() || bTextureChanged)
 	{
 		bTextureChanged = false;
 		CachedFOV =  GetCaptureComponent2D()->FOVAngle;

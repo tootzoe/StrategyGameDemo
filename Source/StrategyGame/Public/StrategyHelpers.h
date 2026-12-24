@@ -6,7 +6,7 @@
 //#include "StrategyGame.h"
 #include "UI/Menu/StrategyMenuItem.h"
 #include "UI/Menu/SStrategyMenuItem.h"
-
+#include "TimerManager.h"
 
 #pragma once
 
@@ -52,18 +52,6 @@ namespace MenuHelper
 
 		return Result;
 	}
-
-    // template< class UserClass >
- //    FORCEINLINE FTimerHandle PlaySoundAndCallSP(UWorld* World, const FSlateSound& Sound, UserClass* inObj, typename FStrategyMenuItem::FOnConfirmMenuItem::TMethodPtr<UserClass> inMethod)
-    // {
-    // 	FSlateApplication::Get().PlaySound(Sound);
-
-    // 	FTimerHandle Result;
-    // 	const float SoundDuration = FMath::Max(FSlateApplication::Get().GetSoundDuration(Sound), 0.1f);
- //        World->GetTimerManager().SetTimer(Result, FTimerDelegate::CreateSP(inObj, inMethod),SoundDuration, false);
-
-    // 	return Result;
-    // }
 
 	FORCEINLINE float GetSoundPlaybackPosition(UWorld* World, const FSlateSound& Sound, FTimerHandle inHandle)
 	{

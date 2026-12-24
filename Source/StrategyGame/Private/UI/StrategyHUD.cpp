@@ -115,6 +115,9 @@ void AStrategyHUD::DrawHUD()
             - FVector2D((MyHUDMenuWidget->ActionButtonsWidget->GetDesiredSize()) / 2.0f)   ;
 		}
 	}
+
+   // DrawRect(FColor(255,255,0), TootDrawPt.X   ,TootDrawPt.Y  ,  10.f, 10.f);
+
 }
 
 void AStrategyHUD::ShowBlackScreen()

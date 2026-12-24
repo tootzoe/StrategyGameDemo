@@ -109,8 +109,7 @@ void AStrategyMenuHUD::RebuildWidgets(bool bHotReload)
 {
 	MenuWidget.Reset();
 
-	if (GEngine && 
-		GEngine->GameViewport)
+    if (GEngine &&  GEngine->GameViewport)
 	{
 		UGameViewportClient* GVC = GEngine->GameViewport;
 		SAssignNew(MenuWidget, SStrategyMenuWidget)

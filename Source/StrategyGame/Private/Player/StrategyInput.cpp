@@ -171,7 +171,7 @@ void UStrategyInput::DetectOnePointActions(bool bCurrentState, bool bPrevState, 
 void UStrategyInput::DetectTwoPointsActions(bool bCurrentState, bool bPrevState, float DeltaTime, const FVector2D& CurrentPosition1, const FVector2D& CurrentPosition2)
 {
     const float MaxSwipeDistance = 320.0f;			// swipe only if initial distance is lower
-    const float MaxInitPinchDistance = 520.0f;			// pinch only if initial distance is lower
+    const float MaxInitPinchDistance = 640.0f;			// pinch only if initial distance is lower
     const float PinchDistanceThreshold = 150.0f * 2.0f;		// don't break pinch if distance exceeded threshold
     const float PinchMoveThreshold = 50.0f* 2.0f;			// break pinch if midpoint moved further from initial spot
 
