@@ -3,6 +3,7 @@
 
 #include "Buildings/StrategyBuilding.h"
 
+#include "Engine/Engine.h"
 #include "GameFramework/PlayerController.h"
 #include "UI/Widgets/SStrategySlateHUDWidget.h"
 #include "UI/Widgets/SStrategyButtonWidget.h"

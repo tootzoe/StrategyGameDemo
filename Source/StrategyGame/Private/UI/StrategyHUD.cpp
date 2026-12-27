@@ -22,7 +22,8 @@
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/CapsuleComponent.h"
 #include "Player/StrategyPlayerController.h"
-
+#include "TextureResource.h"
+#include "Materials/Material.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyHUD)
 

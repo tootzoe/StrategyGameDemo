@@ -5,6 +5,7 @@
 
 
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/DamageType.h"
 #include "Engine/DamageEvents.h"
 
 #include "AI/StrategyAIController.h"

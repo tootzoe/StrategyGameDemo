@@ -4,6 +4,8 @@
 #include "StrategyHelpers.h"
 
 
+#include "Engine/Texture2D.h"
+
 
 
 bool FStrategyHelpers::DeprojectScreenToWorld(const FVector2D& ScreenPosition, ULocalPlayer* Player, FVector& RayOrigin, FVector& RayDirection)

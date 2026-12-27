@@ -6,6 +6,7 @@
 
 
 #include "Engine/HitResult.h"
+#include "Engine/Blueprint.h"
 #include "Components/CapsuleComponent.h"
 
 

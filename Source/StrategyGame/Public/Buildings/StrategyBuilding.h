@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "CoreMinimal.h"
 #include "StrategyTypes.h"
 #include "Interfaces/StrategyInputInterface.h"
 #include "Interfaces/StrategyTeamInterface.h"

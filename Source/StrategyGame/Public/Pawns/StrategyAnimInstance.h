@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include "Animation/AnimInstance.h"
+
 #include "StrategyAnimInstance.generated.h"
 
 UCLASS()

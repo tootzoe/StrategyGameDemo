@@ -4,6 +4,7 @@
 #include "Pawns/StrategyCameraComponent.h"
 
 #include "Pawns/StrategySpectatorPawn.h"
+#include "Engine/GameViewportClient.h"
 
 #include "StrategyGame.h"
 

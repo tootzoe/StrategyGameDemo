@@ -7,6 +7,7 @@
 #include "MoviePlayer.h"
 #include "Widgets/Images/SThrobber.h"
 #include "Slate/DeferredCleanupSlateBrush.h"
+#include "Engine/Texture2D.h"
 
 //#include UE_INLINE_GENERATED_CPP_BY_NAME(StrategyGameLoadingScreen)
 
@@ -51,7 +52,7 @@ public:
         UTexture2D* tmpT2d = LoadObject<UTexture2D>(nullptr, TEXT("/Script/Engine.Texture2D'/Game/UI/MainMenu/StrategyGame_LoadingScreen.StrategyGame_LoadingScreen'"));
 
        // LoadingScreenBrush = MakeShareable( new FStrategyGameLoadingScreenBrush( LoadingScreenName, FVector2f(1920.f,1080.f) ) );
-        LoadingScreenBrush = FDeferredCleanupSlateBrush::CreateBrush( tmpT2d, FVector2f(1920.f,1080.f)  )  ;
+        LoadingScreenBrush = FDeferredCleanupSlateBrush::CreateBrush(reinterpret_cast<UTexture*>(tmpT2d) , FVector2f(1920.f,1080.f)  )  ;
 
 		ChildSlot
 		[
